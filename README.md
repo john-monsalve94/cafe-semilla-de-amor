@@ -1,60 +1,66 @@
-# Café Semilla de Amor · Sitio web (React + TypeScript)
+# Café Semilla de Amor ☕
 
-## Cómo verlo
+Website for **Café Semilla de Amor**, a specialty coffee shop in Popayán, Colombia.
+Customers can browse the menu, build an order in a cart, and send it straight to the shop via WhatsApp.
 
-Necesitas tener **Node.js** instalado (https://nodejs.org, versión LTS). En una terminal, dentro de esta carpeta:
+🔗 **Live site:** https://cafe-semilla-de-amor.vercel.app
+
+---
+
+## Why this project
+
+The shop sold only through Instagram and WhatsApp, so customers had no easy way to see the full menu or place an order.
+This site gives them a clear menu and a one-tap ordering flow, without forcing the shop to adopt a payment platform.
+
+It is a real client project: I gather requirements with the owner and ship her requested changes iteratively.
+
+## Features
+
+- **Menu and product catalog** loaded from JSON files, so content changes don't require touching components.
+- **Shopping cart → WhatsApp:** customers pick products and quantities; the site opens WhatsApp with the full order and the total already written.
+- **Responsive design** with an animated hamburger menu on mobile.
+- **Image optimization:** the hero image is served as WebP in three versions depending on screen size (`<picture>`).
+- **Automatic deploys:** every push to `main` is deployed to Vercel.
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Frontend | React 18, TypeScript, Vite 5 |
+| Styling | CSS (global styles, animations) |
+| Icons | react-icons |
+| Deployment | Vercel (auto-deploy from GitHub) |
+
+## Project structure
 
 ```
-npm install        (solo la primera vez)
-npm run dev        abre la página en http://localhost:5173 y se actualiza sola al guardar
-```
-
-Para generar la versión final que se sube al hosting: `npm run build`. Queda en la carpeta `dist/`.
-
-## Cómo está organizado
-
-```
-index.html              entrada; React dibuja la página dentro de <div id="root">
-public/images/          logo y fotos (marca/, casa/, cafes/, sabores/)
 src/
-  main.tsx              arranca React
-  App.tsx               LA PÁGINA: una línea por sección, en orden
-  secciones/            una carpeta por sección, con su código y su estilo juntos
-    Portada/Portada.tsx + Portada.css
-    Catalogo/Catalogo.tsx + Catalogo.css
-    ... (Cabecera, Cinta, Recorrido, Cifras, DeLaCasa, Nosotros, Guia, Pedido,
-         Carta, Sabores, Talleres, Galeria, Visitanos, Pie, Chat)
-  compartido/           piezas que usan varias secciones (carrusel, utilidades, horario)
-  datos/                LO QUE CAMBIA CON FRECUENCIA
-    menu.json           carta: pestaña > grupo > [nombre, precio, descripción opcional]
-    cafes.json          cafés en bolsa
-    guia.json           «¿Cómo elegir tu café ideal?»
-    sabores.json        fotos de «De nuestra cocina»
-    negocio.json        horario, WhatsApp, especiales de la casa
-  estilos/              base.css (colores en :root) y animaciones.css
+├── secciones/   # One folder per page section (header, hero, menu, gallery, footer…)
+├── datos/       # JSON data: menu, coffees, business info
+└── estilos/     # Global styles: base.css (buttons), vida.css, animaciones.css
+public/
+└── images/      # Optimized images (WebP)
 ```
 
-## Quitar o agregar una sección
+## Run it locally
 
-- **Quitar:** en `src/App.tsx` borra su línea `<Seccion />` (y su `import`). El resto de la página sigue igual.
-- **Agregar:** crea `src/secciones/MiSeccion/MiSeccion.tsx` y `MiSeccion.css`, impórtala en `App.tsx` y ponla donde quieras.
-
-## ¿Qué archivo toco?
-
-| Quiero cambiar... | Archivo |
-|---|---|
-| Un precio o una bebida | `src/datos/menu.json` |
-| Un café en bolsa | `src/datos/cafes.json` |
-| Una foto de «De nuestra cocina» | `public/images/sabores/` y `src/datos/sabores.json` |
-| Horario o WhatsApp | `src/datos/negocio.json` |
-| Los textos de una sección | `src/secciones/<Sección>/<Sección>.tsx` |
-| Colores | `src/estilos/base.css` (bloque `:root`) |
-| El estilo de una sección | `src/secciones/<Sección>/<Sección>.css` |
-
-Si algo se rompe, mira el error en la terminal o en la consola del navegador (F12). En los `.json`, una coma de más o de menos lo daña: cambia una cosa a la vez.
-
-## Git
-
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-check (tsc) + production build
 ```
-git add -A && git commit -m "Cambié un precio"
-```
+
+## Roadmap
+
+- [ ] **Backend with Django + PostgreSQL:** a database and Django admin panel so the owner can create, edit and delete products and upload photos herself.
+- [ ] Coffee subscription section with a WhatsApp button.
+- [ ] Show the shop's Instagram promotions on the website (later, automated with n8n).
+
+## How it was built
+
+I built this project with the help of AI coding tools (Claude Code). I directed the work, made the technical decisions with the client, and can explain every part of the code.
+
+## Author
+
+**John Monsalve** — Electronic Engineer and backend developer (Python, PostgreSQL, Django)
+[GitHub](https://github.com/john-monsalve94) · [LinkedIn](https://www.linkedin.com/in/john-monsalve94)
