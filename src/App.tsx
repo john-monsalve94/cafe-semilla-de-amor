@@ -9,7 +9,6 @@ import Cifras from './secciones/Cifras/Cifras'
 import DeLaCasa from './secciones/DeLaCasa/DeLaCasa'
 import Nosotros from './secciones/Nosotros/Nosotros'
 import Catalogo from './secciones/Catalogo/Catalogo'
-import Guia from './secciones/Guia/Guia'
 import Pedido from './secciones/Pedido/Pedido'
 import Carta from './secciones/Carta/Carta'
 import Sabores from './secciones/Sabores/Sabores'
@@ -32,7 +31,6 @@ export default function App() {
         <DeLaCasa />
         <Nosotros />
         <Catalogo />
-        <Guia />
         <Pedido />
         <Carta />
         <Sabores />

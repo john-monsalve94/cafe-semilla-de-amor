@@ -13,10 +13,13 @@ export interface Cafe {
   notas: string[]
   band: string
   prices: Record<string, number>
-  img?: string
+  img?: string           // imagen de la etiqueta (se usa si no hay foto de la bolsa)
+  foto?: string          // foto de la bolsa (la que se ve en la tarjeta)
+  antojo?: string        // palabra corta para el selector «¿Qué se te antoja?» (Clásico, Dulce…)
+  pregunta?: string      // pregunta de la guía, por ejemplo «¿Amas los cafés dulces?»
+  paraTi?: string        // por qué ese café es para ti (sale al escoger su antojo)
 }
 
-export interface Pregunta { id: string; pregunta: string; texto: string }
 export interface Favorito { n: string; icon: string }
 export interface Negocio {
   PHONE: string

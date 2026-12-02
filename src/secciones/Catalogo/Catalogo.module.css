@@ -1,0 +1,73 @@
+/* Catálogo en «vitrina». Es un CSS Module: cada clase queda encerrada en esta sección.
+   En el .tsx se usan así: className={s.vitrina}. Las clases globales (btn…) se escriben normal. */
+
+/* ── ¿Qué se te antoja? ── */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:-1rem 0 2rem}
+.chips button{border:1.5px solid var(--borde);background:var(--card);color:var(--wine);border-radius:99px;padding:.5rem 1.2rem;font:500 .92rem/1 var(--f-body);cursor:pointer;
+  transition:background-color .25s,border-color .25s,color .25s,translate .25s var(--ease-out),box-shadow .25s}
+.chips button:hover{border-color:var(--wine-mid);translate:0 -2px}
+.chips button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:0 8px 18px -8px rgba(88,17,26,.6)}
+
+/* ── Vitrina: foto grande + ficha ── */
+.vitrina{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+/* La foto va completa (3:4, como las originales): «contain» garantiza que no se recorte nada */
+.foto{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 40%,var(--wine-mid),var(--wine-deep));box-shadow:0 30px 60px -25px rgba(58,10,16,.6)}
+.foto img{width:100%;height:100%;object-fit:contain}
+.foto img.etiqueta{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:62%;max-height:82%;border-radius:10px;box-shadow:0 18px 30px rgba(0,0,0,.45);background:#fff}
+.paraTi{position:absolute;top:0;right:1.4rem;padding:1.3rem .6rem .9rem;background:var(--wine);color:#fff;font:700 .75rem/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;writing-mode:vertical-rl;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);box-shadow:0 6px 12px rgba(0,0,0,.3)}
+
+.info{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;min-width:0}
+.chip{background:var(--gold-soft);color:var(--wine-deep);border-radius:99px;font-size:.75rem;padding:.25rem .8rem;font-weight:700}
+.info h3{font-size:clamp(2rem,4vw,2.8rem);color:var(--wine);line-height:1.05}
+.pregunta{font-family:var(--f-display);font-style:italic;font-size:1.3rem;color:var(--wine-mid)}
+.texto{color:var(--muted);max-width:58ch}
+.notas{display:flex;flex-wrap:wrap;gap:.35rem}
+.notas span{background:var(--blush);color:var(--wine);border-radius:99px;font-size:.78rem;padding:.15rem .75rem;font-weight:500}
+.ficha{margin:.2rem 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 2rem;max-width:600px;width:100%}
+.ficha dt{font-weight:700;color:var(--wine);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+.ficha dd{margin:.1rem 0 0;color:var(--muted);font-size:.92rem}
+
+/* Tamaños: se escoge uno y ese es el que va al pedido */
+.tamanos{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem}
+.tamanos button{border:1.5px dashed var(--borde);background:transparent;border-radius:10px;padding:.55rem .9rem;font:400 .92rem var(--f-body);color:var(--ink);cursor:pointer;transition:border-color .2s,background-color .2s}
+.tamanos button:hover{border-color:var(--wine-mid)}
+.tamanos button b{font-weight:500;font-variant-numeric:tabular-nums}
+.tamanos button[aria-checked="true"]{border-style:solid;border-color:var(--wine);background:var(--blush)}
+.tamanos button[aria-checked="true"] b{font-weight:700;color:var(--wine-deep)}
+
+/* ── Miniaturas ── */
+.miniaturas{display:flex;justify-content:center;gap:.9rem;margin-top:2.2rem;padding:.6rem .3rem;overflow-x:auto;scrollbar-width:none}
+.miniaturas button{flex:none;width:92px;aspect-ratio:3/4;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;display:grid;place-items:center;
+  border:2px solid var(--borde);background:radial-gradient(circle at 50% 40%,var(--wine-mid),var(--wine-deep));opacity:.55;
+  transition:opacity .3s,translate .35s var(--ease-out),border-color .3s,box-shadow .3s}
+.miniaturas img{width:100%;height:100%;object-fit:contain}
+.miniaturas img.etiqueta{width:72%;height:auto;border-radius:4px;background:#fff}
+.miniaturas button:hover{opacity:.9}
+.miniaturas button[aria-selected="true"]{opacity:1;border-color:var(--gold);box-shadow:0 0 0 3px rgba(231,199,119,.5);translate:0 -6px}
+
+/* ── Animaciones al cambiar de café (solo si la persona no pidió reducir el movimiento) ── */
+@media (prefers-reduced-motion:no-preference){
+  /* La foto entra girando un poquito, como una bolsa que ponen en la vitrina */
+  .foto{animation:entraFoto .6s var(--ease-out)}
+  /* La ficha aparece por partes, una tras otra */
+  .info > *{animation:subir .5s var(--ease-out) both}
+  .info > :nth-child(2){animation-delay:.05s}.info > :nth-child(3){animation-delay:.1s}.info > :nth-child(4){animation-delay:.15s}
+  .info > :nth-child(5){animation-delay:.2s}.info > :nth-child(6){animation-delay:.25s}.info > :nth-child(7){animation-delay:.3s}.info > :nth-child(8){animation-delay:.35s}
+  .paraTi{animation:cinta .6s cubic-bezier(.34,1.56,.64,1) .35s both}
+  .chips button[aria-pressed="true"]{animation:pop .35s cubic-bezier(.34,1.56,.64,1)}
+}
+@keyframes entraFoto{from{opacity:0;transform:translateY(14px) rotate(-2deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes subir{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cinta{from{transform:translateY(-110%)}to{transform:none}}
+@keyframes pop{50%{scale:1.12}}
+
+/* ── Celular: la foto arriba, la ficha abajo y las miniaturas se deslizan ── */
+@media (max-width:860px){
+  .vitrina{grid-template-columns:1fr}
+  .foto{width:min(100%,380px);justify-self:center}
+  .miniaturas{justify-content:flex-start}
+  .miniaturas button{width:74px}
+}
+@media (max-width:480px){.ficha{grid-template-columns:1fr}}

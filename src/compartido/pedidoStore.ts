@@ -31,8 +31,8 @@ const primerTamano = (id: string) =>
 const cafe = (id: string) => CAFES.find((c) => c.id === id)!;
 export const pedido = {
   // Si ese café (con ese tamaño) ya está en el pedido, suma una unidad en vez de repetir la fila
-  agregar(id: string) {
-    const size = primerTamano(id);
+  // Si no se dice el tamaño, se agrega el más pequeño (así lo usaba el catálogo antes)
+  agregar(id: string, size = primerTamano(id)) {
     const donde = filas.findIndex(
       (f) => f.tipo === "cafe" && f.id === id && f.size === size,
     );

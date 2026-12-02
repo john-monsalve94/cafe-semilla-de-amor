@@ -17,7 +17,11 @@
    "250": 22000,
    "500": 40000
   },
-  "img": "images/cafes/et-tambo.jpg"
+  "img": "images/cafes/et-tambo.jpg",
+  "foto": "images/cafes/bolsa-tambo.webp",
+  "antojo": "Clásico",
+  "pregunta": "¿Buscas el sabor auténtico a café?",
+  "paraTi": "Equilibrado y sin sorpresas amargas. La variedad Castillo, en proceso suave lavado, es para ti."
  },
  {
   "id": "bourbon",
@@ -36,7 +40,11 @@
   "prices": {
    "250": 35000
   },
-  "img": "images/cafes/et-bourbon.jpg"
+  "img": "images/cafes/et-bourbon.jpg",
+  "foto": "images/cafes/bolsa-bourbon.webp",
+  "antojo": "Cítrico",
+  "pregunta": "¿Amas la acidez cítrica?",
+  "paraTi": "Con notas de especias y frutos amarillos. Este Bourbon Rosado cultivado en El Tambo, Cauca, es el café perfecto para ti."
  },
  {
   "id": "blend",
@@ -57,7 +65,11 @@
    "350": 55000,
    "500": 65000
   },
-  "img": "images/cafes/et-blend.jpg"
+  "img": "images/cafes/et-blend.jpg",
+  "foto": "images/cafes/bolsa-blend.webp",
+  "antojo": "Intenso",
+  "pregunta": "¿Te gustan los cafés fuertes y complejos?",
+  "paraTi": "Prueba el Blend Castillo · Tabi en proceso natural. Con fermentación larga al estilo del vino, ofrece una taza robusta con notas pronunciadas a frutales, cacao, chocolate y vino."
  },
  {
   "id": "tipica",
@@ -75,7 +87,11 @@
   "prices": {
    "250": 40000
   },
-  "img": "images/cafes/et-tipica.jpg"
+  "img": "images/cafes/et-tipica.jpg",
+  "foto": "images/cafes/bolsa-tipica.webp",
+  "antojo": "Dulce",
+  "pregunta": "¿Amas los cafés dulces?",
+  "paraTi": "Esta variedad Típica en proceso Black Honey te cautivará con sus notas a azúcar moreno, caramelo y un sutil toque de manzanilla."
  },
  {
   "id": "lychee",
@@ -93,7 +109,11 @@
   "prices": {
    "250": 60000
   },
-  "img": "images/cafes/et-lychee.jpg"
+  "img": "images/cafes/et-lychee.jpg",
+  "antojo": "Exótico",
+  "pregunta": "¿Quieres algo exótico?",
+  "paraTi": "El Castillo Lychee es un café suave, exclusivo y de edición limitada, producido en la Finca El Paraíso (Semilla de Amor), en Piendamó, Cauca. Su fermentación le aporta notas a lichi.",
+  "foto": "images/cafes/bolsa-lychee.webp"
  },
  {
   "id": "geisha",
@@ -116,6 +136,10 @@
    "350": 60000,
    "500": 78000
   },
-  "img": "images/cafes/et-geisha.jpg"
+  "img": "images/cafes/et-geisha.jpg",
+  "foto": "images/cafes/bolsa-geisha.webp",
+  "antojo": "Delicado",
+  "pregunta": "¿Buscas un café delicado y exclusivo?",
+  "paraTi": "Descubre este Geisha, cultivado con orgullo por mujeres productoras en la Sierra del Cauca, con notas sofisticadas a limoncillo, manzanilla y té negro."
  }
 ]
