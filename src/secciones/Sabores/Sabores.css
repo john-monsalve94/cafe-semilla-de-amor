@@ -1,12 +1,13 @@
 /* De nuestra cocina: mosaico de fotos. Cada sab-foto es un botón que lleva a su producto en la carta. */
 .sabores{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(4,1fr)}
-.sab-card{position:relative;display:block;width:100%;padding:0;margin:0;border:0;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;
+.sab-card{position:relative;display:block;width:100%;padding:0;margin:0;border:0;aspect-ratio:895 / 1120;border-radius:var(--radius);overflow:hidden;
   background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 26px rgba(58,10,16,.2)}
 figure.sab-card{cursor:default}
 .sab-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .sab-foto{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:radial-gradient(circle at 50% 40%,var(--wine-mid),var(--wine-deep))}
-/* En reposo la foto va completa, tal cual («contain»). Solo al pasar el mouse hace zoom */
-.sab-foto img{width:100%;height:100%;object-fit:contain;display:block}
+/* Todas las tarjetas miden igual (la forma de las fotos nuevas, 895 × 1120) y la foto llena la tarjeta, sin bordes.
+   En reposo no hay zoom; solo al pasar el mouse */
+.sab-foto img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* Leyenda sobre la sab-foto: nombre (y en celular, el precio) */
 .sab-leyenda{position:absolute;inset:auto 0 0;padding:2.2rem .8rem .7rem;color:#fff;font-size:.85rem;line-height:1.3;background:linear-gradient(transparent,rgba(40,6,10,.9));display:flex;flex-direction:column;gap:.15rem}

@@ -1,6 +1,7 @@
 // «De la casa»: los tres productos que llevan el nombre del café, en formato revista.
 // Título a la izquierda; a la derecha el primero en grande y los otros dos más pequeños, apilados.
 // Las fotos se ven completas, tal cual (sin recorte ni zoom). Con mouse aparece la descripción; en celular se ve siempre.
+import { useEffect, useRef, useState } from 'react'
 import { NEGOCIO, PRODUCTOS } from '../../datos'
 import Revelar from '../../compartido/Revelar'
 import { cop, img, vars } from '../../compartido/utilidades'
@@ -16,6 +17,35 @@ const FOTOS: Record<string, { ruta: string; alt: string; forma: string }> = {
 }
 
 export default function DeLaCasa() {
+  // Carrusel del celular: qué tarjeta se ve (para los puntos) y si el cliente ya deslizó (para quitar la pista)
+  const pista = useRef<HTMLDivElement>(null)
+  const [actual, setActual] = useState(0)
+  const [deslizo, setDeslizo] = useState(false)
+  const [enVista, setEnVista] = useState(false)
+
+  // La pista se anima cuando el carrusel entra en pantalla, no antes
+  useEffect(() => {
+    const el = pista.current
+    if (!el) return
+    const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { setEnVista(true); o.disconnect() } }, { threshold: 0.5 })
+    o.observe(el)
+    return () => o.disconnect()
+  }, [])
+
+  function alDeslizar() {
+    const el = pista.current
+    if (!el) return
+    const ancho = (el.firstElementChild as HTMLElement | null)?.offsetWidth ?? el.clientWidth
+    setActual(Math.round(el.scrollLeft / ancho))
+    if (el.scrollLeft > 10) setDeslizo(true)
+  }
+
+  function irA(k: number) {
+    const tarjeta = pista.current?.children[k] as HTMLElement | undefined
+    tarjeta?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+  }
+
+  const total = NEGOCIO.HOUSE.length
   return (
     <section><div className="wrap">
       <div className="casa">
@@ -25,30 +55,40 @@ export default function DeLaCasa() {
         <h2>Los que llevan <em>nuestro nombre</em></h2>
         <p>Tres bebidas creadas aquí, con el sello de Semilla de Amor. Pídelas en la barra o agrégalas a tu pedido desde la carta.</p>
       </Revelar>
-      <div className="picks">
+      <div className={'picks' + (enVista && !deslizo ? ' asomar' : '')} ref={pista} onScroll={alDeslizar}>
         {NEGOCIO.HOUSE.map((h, k) => {
           const it = PRODUCTOS.find(i => i.n === h.n)
           if (!it) return null
           const foto = FOTOS[it.n]
-          const clases = 'pick' + (foto ? ' con-foto' : '') + (k === 0 ? ' grande' : '')
+          const clases = 'pick' + (foto ? ' con-foto' : '') + (k === 0 ? ' grande' : '') + (k === actual ? ' activa' : '')
           return (
             <Revelar como="article" className={clases} retraso={k * 0.14} key={h.n} style={foto ? vars({ '--forma': foto.forma }) : undefined}>
               {foto
                 ? <img className="foto" src={img(foto.ruta)} alt={foto.alt} loading="lazy" />
                 : <div className="circ" dangerouslySetInnerHTML={{ __html: h.icon }} />}
               <div className="velo">
+                {/* Número de fondo (solo en celular): 01, 02, 03 */}
+                <span className="num" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
                 <small>{it.g}</small>
                 <h3>{it.n}</h3>
                 <span className="p">{cop(it.p)}</span>
                 {/* Descripción y enlace: con mouse aparecen al pasar encima o al enfocar con el teclado */}
                 <div className="extra"><div>
                   {it.d && <p className="desc">{it.d}</p>}
-                  <a className="ver" href="#menu">Ver en la carta →</a>
+                  <a className="ver" href="#menu">Ver en la carta <span aria-hidden="true">→</span></a>
                 </div></div>
               </div>
             </Revelar>
           )
         })}
+      </div>
+      {/* Solo en celular: puntos para saber en cuál foto va el cliente (tocar uno lleva a esa foto) */}
+      <div className="casa-nav" aria-hidden="true">
+        <div className="puntos">
+          {Array.from({ length: total }, (_, k) => (
+            <button key={k} tabIndex={-1} className={k === actual ? 'on' : ''} onClick={() => irA(k)} />
+          ))}
+        </div>
       </div>
       </div>
     </div></section>

@@ -51,20 +51,68 @@
 .pick.con-foto:not(.grande) h3{font-size:1.2rem}
 .pick.con-foto:not(.grande) .p{font-size:1.25rem}
 
-/* Celular y tablet: el título arriba y las fotos en un carrusel que se desliza hacia la derecha.
-   Todas las tarjetas miden igual (la forma del capuchino) y la foto llena la tarjeta. */
+/* Puntos del carrusel y número de fondo: solo existen en celular */
+.casa-nav,.pick .num{display:none}
+
+/* Celular y tablet: el título arriba y un carrusel que se desliza hacia la derecha.
+   Cada tarjeta: la foto arriba, completa y sin nada encima; el texto abajo, en un panel vino. Las tres miden igual. */
 @media (max-width:900px){
   .casa{grid-template-columns:1fr}
   .casa-intro{text-align:center;justify-self:center}
   .casa-intro p:not(.kicker){margin-inline:auto}
   /* «.casa .picks» le gana a una regla vieja de estilos/animaciones.css que ponía una sola columna */
-  .casa .picks{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1rem;
-    margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.4rem max(16px,env(safe-area-inset-left,0px)) 1.4rem;scrollbar-width:none}
+  .casa .picks{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.4rem max(16px,env(safe-area-inset-left,0px)) .8rem;scrollbar-width:none}
   .casa .picks::-webkit-scrollbar{display:none}
-  .pick.con-foto,.pick.grande.con-foto{flex:0 0 82%;max-width:380px;aspect-ratio:895 / 1120;scroll-snap-align:center}
-  .pick.con-foto .foto{object-fit:cover}
-  /* Mismo tamaño de letra en las tres tarjetas */
-  .pick.con-foto:not(.grande) .velo{padding:3rem 1.6rem 1.4rem}
-  .pick.con-foto:not(.grande) h3{font-size:clamp(1.35rem,2vw,1.7rem)}
-  .pick.con-foto:not(.grande) .p{font-size:1.5rem}
+  .pick.con-foto,.pick.grande.con-foto{flex:0 0 88%;max-width:420px;aspect-ratio:auto;display:flex;flex-direction:column;scroll-snap-align:center;background:var(--wine-deep)}
+  /* La foto ya no va de fondo: ocupa la parte de arriba con la forma del capuchino */
+  .pick.con-foto .foto{position:static;height:auto;aspect-ratio:895 / 1120;object-fit:cover;z-index:0}
+  /* Panel del texto: una hoja vino que sube un poco sobre la foto, con brillo dorado y el número de fondo */
+  .pick.con-foto .velo,.pick.con-foto:not(.grande) .velo{position:relative;flex:1;margin-top:-26px;border-radius:26px 26px 0 0;
+    padding:1.5rem 1.35rem 1.4rem;align-content:start;overflow:hidden;
+    background:radial-gradient(120% 70% at 100% 0%,rgba(231,199,119,.22),transparent 60%),linear-gradient(165deg,var(--wine-mid),var(--wine-deep) 70%);
+    box-shadow:0 -10px 24px -12px rgba(40,6,10,.6)}
+  /* Línea dorada fina arriba del panel */
+  .pick.con-foto .velo::before{content:"";position:absolute;top:0;left:1.35rem;right:1.35rem;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);opacity:.7}
+  .pick .num{display:block;position:absolute;top:-.6rem;right:.9rem;font-family:var(--f-display);font-style:italic;font-size:6.5rem;line-height:1;
+    color:var(--gold-soft);opacity:.13;pointer-events:none}
+  /* Categoría como etiqueta con punto dorado */
+  .pick.con-foto small{justify-self:start;display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .7rem;border-radius:99px;
+    background:rgba(231,199,119,.14);border:1px solid rgba(231,199,119,.35);font-size:.68rem}
+  .pick.con-foto small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-soft)}
+  .pick.con-foto h3,.pick.con-foto:not(.grande) h3{font-size:1.6rem;line-height:1.1;margin-top:.7rem}
+  /* Precio como sello dorado */
+  .pick.con-foto .p,.pick.con-foto:not(.grande) .p{justify-self:start;margin-top:.6rem;padding:.15rem .8rem;border-radius:10px;font-size:1.35rem;
+    color:var(--wine-deep);background:linear-gradient(135deg,#F3DB9B,var(--gold-soft) 55%,#C9A24E);box-shadow:0 4px 12px -4px rgba(0,0,0,.4);rotate:-2deg}
+  .pick.con-foto .desc{color:#F1DCD6;font-size:.95rem;margin-top:.8rem}
+  /* «Ver en la carta» como botón dorado con la flecha que empuja */
+  .pick.con-foto .ver{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.55rem 1.1rem;border-radius:99px;
+    border:1.5px solid var(--gold-soft);color:var(--gold-soft);text-decoration:none;font-size:.88rem}
+  .pick.con-foto .ver span{animation:empuja 1.4s ease-in-out infinite}
+  @keyframes empuja{50%{transform:translateX(4px)}}
+
+  /* Al quedar una tarjeta al frente, su texto entra escalonado y el sello del precio cae */
+  .pick.activa .velo > *:not(.num){animation:subeTexto .55s var(--ease-out) both}
+  .pick.activa .velo > small{animation-delay:.05s}
+  .pick.activa .velo > h3{animation-delay:.12s}
+  .pick.activa .velo > .p{animation:sello .5s var(--ease-out) .22s both}
+  .pick.activa .velo > .extra{animation-delay:.3s}
+  .pick.activa .num{animation:subeNum .8s var(--ease-out) both}
+  @keyframes subeTexto{from{opacity:0;transform:translateY(12px)}}
+  @keyframes sello{from{opacity:0;transform:scale(1.5);rotate:-10deg}}
+  @keyframes subeNum{from{opacity:0;transform:translateY(30px)}}
+
+  /* Pista: al llegar al carrusel, las tarjetas se corren un poco a la izquierda y vuelven, dos veces,
+     para mostrar que hay más. Se detiene apenas el cliente desliza. */
+  .casa .picks.asomar > .pick{animation:asomar 1.6s var(--ease-out) .6s 2}
+  @keyframes asomar{0%,100%{transform:translateX(0)}35%{transform:translateX(-46px)}}
+
+  .casa-nav{display:flex;justify-content:center;margin-top:.4rem}
+  .casa-nav .puntos{display:flex;gap:.45rem}
+  .casa-nav .puntos button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--wine) 25%,transparent);transition:width .3s var(--ease-out),background .3s}
+  .casa-nav .puntos button.on{width:24px;background:var(--wine)}
+}
+@media (prefers-reduced-motion:reduce){
+  .casa .picks.asomar > .pick,.pick.con-foto .ver span,.pick.activa .velo > *,.pick.activa .num{animation:none}
 }
