@@ -1,8 +1,7 @@
 // «De la casa»: los tres productos que llevan el nombre del café, en formato revista.
-// El primero va en grande (a la izquierda) y los otros dos más pequeños, apilados a la derecha.
+// Título a la izquierda; a la derecha el primero en grande y los otros dos más pequeños, apilados.
 // Las fotos se ven completas, tal cual (sin recorte ni zoom). Con mouse aparece la descripción; en celular se ve siempre.
 import { NEGOCIO, PRODUCTOS } from '../../datos'
-import Encabezado from '../../compartido/Encabezado'
 import Revelar from '../../compartido/Revelar'
 import { cop, img, vars } from '../../compartido/utilidades'
 import './DeLaCasa.css'
@@ -19,7 +18,13 @@ const FOTOS: Record<string, { ruta: string; alt: string; forma: string }> = {
 export default function DeLaCasa() {
   return (
     <section><div className="wrap">
-      <Encabezado etiqueta="De la casa">Los que llevan <em>nuestro nombre</em></Encabezado>
+      <div className="casa">
+      {/* Título a la izquierda: así la sección usa todo el ancho sin crecer de alto */}
+      <Revelar className="casa-intro">
+        <p className="kicker izq">De la casa</p>
+        <h2>Los que llevan <em>nuestro nombre</em></h2>
+        <p>Tres bebidas creadas aquí, con el sello de Semilla de Amor. Pídelas en la barra o agrégalas a tu pedido desde la carta.</p>
+      </Revelar>
       <div className="picks">
         {NEGOCIO.HOUSE.map((h, k) => {
           const it = PRODUCTOS.find(i => i.n === h.n)
@@ -44,6 +49,7 @@ export default function DeLaCasa() {
             </Revelar>
           )
         })}
+      </div>
       </div>
     </div></section>
   )

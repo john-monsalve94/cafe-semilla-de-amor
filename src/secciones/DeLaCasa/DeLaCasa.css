@@ -1,6 +1,10 @@
 /* De la casa: formato revista. Una foto grande a la izquierda y dos apiladas a la derecha.
-   Las medidas (columnas 2,12 a 1 y ancho máximo) dan a cada tarjeta casi la misma forma de su foto, para que no sobre fondo. */
-.picks{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);gap:1.2rem;max-width:880px;margin-inline:auto}
+   Las medidas (columnas 2,135 a 1 y ancho máximo) dan a cada tarjeta casi la misma forma de su foto, para que no sobre fondo. */
+/* Dos columnas: el título a la izquierda y las fotos a la derecha (mismo ancho que las demás secciones) */
+.casa{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.casa-intro h2{line-height:1.05;font-size:clamp(2.1rem,3.6vw,3rem)}
+.casa-intro p:not(.kicker){color:var(--muted);margin-top:1rem;max-width:34ch}
+.picks{display:grid;grid-template-columns:minmax(0,2.135fr) minmax(0,1fr);gap:1.2rem}
 .pick.grande{grid-row:1 / span 2}
 
 /* Tarjeta sin foto (respaldo con ícono) */
@@ -47,9 +51,18 @@
 .pick.con-foto:not(.grande) h3{font-size:1.2rem}
 .pick.con-foto:not(.grande) .p{font-size:1.25rem}
 
-/* Celular y tablet: una sola columna, la grande primero */
+/* Celular y tablet: el título arriba y las fotos debajo */
 @media (max-width:900px){
-  .picks{grid-template-columns:1fr;max-width:460px}
-  .pick.grande{grid-row:auto}
+  .casa{grid-template-columns:1fr}
+  .casa-intro{text-align:center;justify-self:center}
+  .casa-intro p:not(.kicker){margin-inline:auto}
+  /* El capuchino grande arriba y los otros dos lado a lado abajo: así no queda tan largo */
+  /* «.casa .picks» le gana a una regla vieja de estilos/animaciones.css que ponía una sola columna */
+  .casa .picks{grid-template-columns:1fr 1fr;gap:.8rem;max-width:520px;width:100%;margin-inline:auto}
+  .pick.grande{grid-row:auto;grid-column:1 / -1}
   .pick.con-foto{aspect-ratio:var(--forma,3/4)}
+  .pick.con-foto:not(.grande) .velo{padding:1.6rem .8rem .8rem}
+  .pick.con-foto:not(.grande) h3{font-size:1rem}
+  .pick.con-foto:not(.grande) .p{font-size:1.05rem}
+  .pick.con-foto:not(.grande) small{font-size:.62rem}
 }
