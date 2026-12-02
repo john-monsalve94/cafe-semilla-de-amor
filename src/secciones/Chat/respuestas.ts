@@ -29,7 +29,7 @@ export function responder(q: string): string {
   if (/whatsapp|telefono|celular|contacto|instagram/.test(t)) return 'Pedidos: 313 582 7664 o 313 605 6922.\nInstagram: @semilladeamorcafe'
   if (/taller|aprender|catar|cata/.test(t)) return 'Talleres:\n' + lista(PRODUCTOS.filter(i => i.tab === 'Talleres')) + '\nPuedes reservar en la sección "Talleres".'
   if (/reserv|mesa/.test(t)) return 'Puedes reservar en la sección "Talleres", donde está el formulario.'
-  if (/suscrip/.test(t)) return 'Tenemos suscripciones de café: están en la carta, pestaña "Suscripción". Agrégala con el botón + y se envía por WhatsApp junto con tu pedido.'
+  if (/suscrip/.test(t)) return 'Muy pronto tendremos suscripciones de café. Mientras tanto, escríbenos por WhatsApp y te contamos.'
   if (/pedido|bolsa|grano|llevar|domicilio|envio/.test(t)) return 'En "Arma tu pedido" juntas café en bolsa y productos de la carta (botón +), ves el total y lo envías por WhatsApp.'
   if (/recomiend|casa|especialidad|estrella/.test(t)) return 'De la casa:\n' + lista(NEGOCIO.HOUSE.map(h => PRODUCTOS.find(i => i.n === h.n)).filter((x): x is Producto => !!x))
   if (cafe) return lista(PRODUCTOS.filter(i => i.cafe === cafe))
