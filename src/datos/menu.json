@@ -305,20 +305,12 @@
  },
  "Talleres": {
   "Aprende de café": [
-   [
-    "Taller de introducción al café (individual)",
-    60000
-   ],
-   [
-    "Taller de tueste de café",
-    80000
-   ]
-  ]
- },
- "Suscripción": {
-  "Suscripciones de café": [
-   ["Suscripción mensual · 250 g", 20000, "Cada mes, una bolsa de 250 g del café que elijas, molido o en grano."],
-   ["Suscripción mensual · 500 g", 38000, "Cada mes, una bolsa de 500 g del café que elijas, molido o en grano."]
+   ["Introducción al café · individual", 70000, "10 a.m. a 1 p.m. · sábados · separa tu cupo 2 días antes"],
+   ["Introducción al café · pareja", 120000, "10 a.m. a 1 p.m. · sábados · separa tu cupo 2 días antes"],
+   ["Introducción al tueste · individual", 180000, "10 a.m. a 12 m. y 2 a 3 p.m. · sábados · separa tu cupo 2 días antes"],
+   ["Introducción al tueste · pareja", 320000, "10 a.m. a 12 m. y 2 a 3 p.m. · sábados · separa tu cupo 2 días antes"],
+   ["Máquina de espresso y capuchino", 200000, "8 horas · sábados · separa tu cupo 2 días antes"],
+   ["Introducción a la catación", 100000, "4 horas · sábados · separa tu cupo 2 días antes"]
   ]
  }
 }
