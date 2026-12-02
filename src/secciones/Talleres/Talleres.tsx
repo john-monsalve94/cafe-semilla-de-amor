@@ -2,10 +2,14 @@
 // Los talleres salen de menu.json, pestaña «Talleres». Si un nombre lleva « · » (por ejemplo
 // «Introducción al café · pareja»), los que comparten la primera parte se juntan en una sola tarjeta
 // con un selector Individual / Pareja.
+// El formulario tiene dos modos:
+//  - Taller: se llena solo desde la tarjeta. Solo pide el nombre y qué día (los próximos sábados).
+//  - Mesa: pide nombre, fecha, hora y personas, como una reserva normal.
 import { useRef, useState, type FormEvent } from 'react'
 import { MENU, NEGOCIO } from '../../datos'
 import Revelar from '../../compartido/Revelar'
-import { cop, irA, norm, reducirMovimiento } from '../../compartido/utilidades'
+import { fmtH } from '../../compartido/horario'
+import { cop, irA, norm, reducirMovimiento, vars } from '../../compartido/utilidades'
 import './Talleres.css'
 
 const TALLERES = Object.values(MENU['Talleres'])[0]
@@ -14,6 +18,8 @@ const TALLERES = Object.values(MENU['Talleres'])[0]
 interface Opcion { nombre: string; modalidad: string; precio: number }
 /** Una tarjeta: el taller con sus opciones y los datos de la descripción */
 interface Grupo { titulo: string; datos: string[]; opciones: Opcion[] }
+/** Lo que la persona escogió en una tarjeta */
+interface Eleccion { grupo: Grupo; opcion: Opcion }
 
 // Junta los talleres por la parte del nombre antes de « · » (es como un GROUP BY de SQL)
 const GRUPOS: Grupo[] = []
@@ -32,8 +38,35 @@ for (const [nombre, precio, descripcion = ''] of TALLERES) {
 // El aviso para separar el cupo (si alguna descripción lo trae), con la primera letra en mayúscula
 const avisoCupo = TALLERES.map(([, , d = '']) => d.split(' · ').find(x => norm(x).includes('separa'))).find(Boolean)
 const AVISO = avisoCupo ? avisoCupo[0].toUpperCase() + avisoCupo.slice(1) : ''
+// Cuántos días antes hay que separar el cupo: sale del aviso («… 2 días antes»). Si no dice, 1 día.
+const DIAS_ANTES = Number(avisoCupo?.match(/(\d+)\s*d[ií]a/)?.[1] ?? 1)
 
 const CANTIDAD = ['', 'Una experiencia', 'Dos experiencias', 'Tres experiencias', 'Cuatro experiencias', 'Cinco experiencias', 'Seis experiencias']
+const DIAS = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado']
+
+// ── Fechas (siempre con la fecha de Bogotá) ──
+const hoyISO = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' })
+/** Convierte '2026-12-05' en una fecha a mediodía (así no se corre de día por la zona horaria) */
+const aFecha = (iso: string) => new Date(iso + 'T12:00:00Z')
+const aISO = (f: Date) => f.toISOString().slice(0, 10)
+/** «sábado 5 de diciembre» */
+const fechaLarga = (iso: string) => aFecha(iso).toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(',', '')
+/** '16:30' → '4:30 p. m.' */
+const horaBonita = (h: string) => { const [H, M] = h.split(':').map(Number); return fmtH(H + M / 60) }
+
+/** ¿Qué día de la semana es el taller? Lo busca en sus datos («sábados» → 6). Si no dice, devuelve -1 */
+const diaDelTaller = (g: Grupo) => DIAS.findIndex(d => g.datos.some(x => norm(x).startsWith(d)))
+
+/** Las próximas fechas de ese día de la semana, respetando los días de anticipación */
+function proximas(dia: number, cuantas = 4) {
+  const hoy = aFecha(hoyISO())
+  const lista: string[] = []
+  for (let k = DIAS_ANTES; lista.length < cuantas && k < 60; k++) {
+    const f = new Date(hoy.getTime() + k * 86400000)
+    if (f.getUTCDay() === dia) lista.push(aISO(f))
+  }
+  return lista
+}
 
 /** Escoge el dibujo de la tarjeta según el nombre del taller */
 function Icono({ titulo }: { titulo: string }) {
@@ -72,36 +105,60 @@ function Icono({ titulo }: { titulo: string }) {
 }
 
 export default function Talleres() {
-  const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' })
-  const [que, setQue] = useState('Mesa')
+  const hoy = hoyISO()
+  // null = reservar mesa. Si hay algo, es el taller escogido en una tarjeta.
+  const [eleccion, setEleccion] = useState<Eleccion | null>(null)
   const [nombre, setNombre] = useState('')
   const [fecha, setFecha] = useState(hoy)
+  const [diaTaller, setDiaTaller] = useState('')
   const [hora, setHora] = useState('16:00')
   const [personas, setPersonas] = useState('2')
-  const [aviso, setAviso] = useState('')
+  const [error, setError] = useState('')
   // Qué opción (individual o pareja) está elegida en cada tarjeta. Empieza en la primera.
   const [elegida, setElegida] = useState<Record<string, number>>({})
   const campoNombre = useRef<HTMLInputElement>(null)
   const tarjetaReserva = useRef<HTMLDivElement>(null)
 
-  const reservar = (op: Opcion) => {
-    setQue(op.nombre)
-    // Si es para pareja, el formulario queda en 2 personas; si es individual, en 1
-    if (norm(op.modalidad).includes('pareja')) setPersonas('2')
-    else if (norm(op.modalidad).includes('individual')) setPersonas('1')
-    irA('reservas', { block: 'center' })
-    // Destello dorado en el formulario para que se note dónde quedó la reserva
+  const destello = () => {
     if (!reducirMovimiento) tarjetaReserva.current?.animate(
       [{ boxShadow: '0 0 0 0 rgba(231,199,119,.9)' }, { boxShadow: '0 0 0 14px rgba(231,199,119,0)' }],
       { duration: 1100, delay: 350, easing: 'ease-out' })
+  }
+
+  const reservar = (grupo: Grupo, opcion: Opcion) => {
+    setEleccion({ grupo, opcion })
+    setDiaTaller('')
+    setError('')
+    irA('reservas', { block: 'center' })
+    destello()
     setTimeout(() => campoNombre.current?.focus({ preventScroll: true }), 400)
   }
+
+  /** Cambia individual / pareja en una tarjeta. Si ese taller ya está en la reserva, también se actualiza allá */
+  const cambiarModo = (g: Grupo, j: number) => {
+    setElegida(e => ({ ...e, [g.titulo]: j }))
+    if (eleccion?.grupo.titulo === g.titulo) setEleccion({ grupo: g, opcion: g.opciones[j] })
+  }
+
   const enviar = (e: FormEvent) => {
     e.preventDefault()
-    const txt = `Hola, quiero reservar ${que.toLowerCase()} a nombre de ${nombre}, ${personas} persona(s), el ${fecha} a las ${hora}.`
-    setAviso('Te abrimos WhatsApp para enviar tu solicitud al café.')
+    let txt: string
+    if (eleccion) {
+      const dia = diaDelTaller(eleccion.grupo)
+      const cuando = dia >= 0 ? diaTaller : fecha
+      if (!cuando) { setError('Escoge el día del taller.'); return }
+      const { opcion, grupo } = eleccion
+      const detalle = [opcion.modalidad, cop(opcion.precio)].filter(Boolean).join(', ')
+      txt = `Hola, quiero reservar el taller ${grupo.titulo} (${detalle}) a nombre de ${nombre}, el ${fechaLarga(cuando)}.`
+    } else {
+      txt = `Hola, quiero reservar una mesa a nombre de ${nombre}, ${personas} persona(s), el ${fechaLarga(fecha)} a las ${horaBonita(hora)}`  // sin punto final: la hora ya termina en «m.»
+    }
+    setError('')
     window.open(`https://wa.me/${NEGOCIO.PHONE}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener')
   }
+
+  const dia = eleccion ? diaDelTaller(eleccion.grupo) : -1
+  const fechasTaller = dia >= 0 ? proximas(dia) : []
 
   return (
     <section className="tall" id="talleres"><div className="wrap">
@@ -117,7 +174,7 @@ export default function Talleres() {
             {GRUPOS.map((g, k) => {
               const i = elegida[g.titulo] ?? 0
               const op = g.opciones[i]
-              const activo = g.opciones.some(o => o.nombre === que)
+              const activo = eleccion?.grupo.titulo === g.titulo
               return (
                 <Revelar como="article" className={'tcard' + (activo ? ' activo' : '')} retraso={k * 0.12} key={g.titulo}>
                   <span className="num" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
@@ -130,8 +187,7 @@ export default function Talleres() {
                   {g.opciones.length > 1 ? (
                     <div className="modos" role="group" aria-label={`Modalidad de ${g.titulo}`}>
                       {g.opciones.map((o, j) => (
-                        <button type="button" key={o.nombre} aria-pressed={j === i}
-                          onClick={() => setElegida(e => ({ ...e, [g.titulo]: j }))}>
+                        <button type="button" key={o.nombre} aria-pressed={j === i} onClick={() => cambiarModo(g, j)}>
                           <span>{o.modalidad}</span><b>{cop(o.precio)}</b>
                         </button>
                       ))}
@@ -140,8 +196,8 @@ export default function Talleres() {
                     <p className="precio"><span>Por persona</span><b>{cop(op.precio)}</b></p>
                   )}
 
-                  <button className="btn gold" type="button" onClick={() => reservar(op)}>
-                    Reservar{g.opciones.length > 1 ? ` · ${op.modalidad}` : ''}
+                  <button className="btn gold" type="button" onClick={() => reservar(g, op)}>
+                    Reservar
                   </button>
                   {activo && <span className="en-reserva">En tu reserva</span>}
                 </Revelar>
@@ -152,24 +208,68 @@ export default function Talleres() {
         </div>
 
         <div className="card" id="reservas" ref={tarjetaReserva}>
-          <h3>Reserva tu lugar</h3>
-          <form className="res" onSubmit={enviar}>
-            <label htmlFor="r-what">¿Qué quieres reservar?
-              <select id="r-what" value={que} onChange={e => setQue(e.target.value)}>
-                <option>Mesa</option>{TALLERES.map(([t]) => <option key={t}>{t}</option>)}
-              </select>
-            </label>
-            <label htmlFor="r-name">Nombre<input id="r-name" ref={campoNombre} required autoComplete="name" placeholder="Tu nombre" value={nombre} onChange={e => setNombre(e.target.value)} /></label>
-            <div className="row2">
-              <label htmlFor="r-date">Fecha<input id="r-date" type="date" required min={hoy} value={fecha} onChange={e => setFecha(e.target.value)} /></label>
-              <label htmlFor="r-time">Hora<input id="r-time" type="time" required value={hora} onChange={e => setHora(e.target.value)} /></label>
-            </div>
-            <label htmlFor="r-people">Personas
-              <select id="r-people" value={personas} onChange={e => setPersonas(e.target.value)}>{[1, 2, 3, 4, 5, 6].map(n => <option key={n}>{n}</option>)}</select>
-            </label>
-            <button className="btn" type="submit">Enviar solicitud</button>
-          </form>
-          {aviso && <div className="msg">{aviso}</div>}
+          {/* La «key» hace que el contenido se vuelva a animar cada vez que cambia el modo o el taller */}
+          <div className="res-cuerpo" key={eleccion ? eleccion.opcion.nombre : 'mesa'}>
+            {eleccion ? (
+              <>
+                <h3>Reserva tu taller</h3>
+                {/* Tiquete con lo que escogió en la tarjeta */}
+                <div className="tiquete">
+                  <span className="sello" aria-hidden="true">Taller</span>
+                  <b className="t-titulo">{eleccion.grupo.titulo}</b>
+                  <div className="t-linea">
+                    {eleccion.opcion.modalidad && <span className="t-modo">{eleccion.opcion.modalidad}</span>}
+                    <span className="t-precio">{cop(eleccion.opcion.precio)}</span>
+                  </div>
+                  {eleccion.grupo.datos.length > 0 && <small>{eleccion.grupo.datos.join(' · ')}</small>}
+                </div>
+              </>
+            ) : (
+              <>
+                <h3>Reserva tu mesa</h3>
+                <p className="note">¿Quieres un taller? Toca «Reservar» en la tarjeta que te guste.</p>
+              </>
+            )}
+
+            <form className="res" onSubmit={enviar}>
+              <label htmlFor="r-name">Nombre<input id="r-name" ref={campoNombre} required autoComplete="name" placeholder="Tu nombre" value={nombre} onChange={e => setNombre(e.target.value)} /></label>
+
+              {eleccion && fechasTaller.length > 0 ? (
+                // Taller: solo los próximos días en que se dicta, como hojas de calendario
+                <fieldset className="hojas">
+                  <legend>¿Qué {DIAS[dia] === 'sabado' ? 'sábado' : DIAS[dia]}?</legend>
+                  <div>
+                    {fechasTaller.map((f, n) => {
+                      const d = aFecha(f)
+                      return (
+                        <label key={f} className="hoja" style={vars({ '--d': n * 0.07 + 's' })}>
+                          <input type="radio" name="dia-taller" value={f} checked={diaTaller === f} onChange={() => { setDiaTaller(f); setError('') }} />
+                          <span className="h-dia">{d.toLocaleDateString('es-CO', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')}</span>
+                          <span className="h-num">{d.getUTCDate()}</span>
+                          <span className="h-mes">{d.toLocaleDateString('es-CO', { month: 'short', timeZone: 'UTC' }).replace('.', '')}</span>
+                        </label>
+                      )
+                    })}
+                  </div>
+                </fieldset>
+              ) : (
+                <div className={eleccion ? '' : 'row2'}>
+                  <label htmlFor="r-date">Fecha<input id="r-date" type="date" required min={hoy} value={fecha} onChange={e => setFecha(e.target.value)} /></label>
+                  {!eleccion && <label htmlFor="r-time">Hora<input id="r-time" type="time" required value={hora} onChange={e => setHora(e.target.value)} /></label>}
+                </div>
+              )}
+
+              {!eleccion && (
+                <label htmlFor="r-people">Personas
+                  <select id="r-people" value={personas} onChange={e => setPersonas(e.target.value)}>{[1, 2, 3, 4, 5, 6].map(n => <option key={n}>{n}</option>)}</select>
+                </label>
+              )}
+
+              {error && <p className="res-error" role="alert">{error}</p>}
+              <button className="btn" type="submit">Enviar por WhatsApp</button>
+              {eleccion && <button type="button" className="cambiar" onClick={() => { setEleccion(null); setError('') }}>¿Prefieres reservar una mesa?</button>}
+            </form>
+          </div>
         </div>
       </div>
     </div></section>
