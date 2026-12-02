@@ -1,34 +1,42 @@
 [
  {
   "img": "images/sabores/duo-latte-arepa.jpg",
-  "texto": "Latte con arepa de plátano maduro"
+  "texto": "Latte con arepa de plátano maduro",
+  "carta": "Latte con arepa de plátano maduro"
  },
  {
   "img": "images/sabores/duo-capuchino-wafles.jpg",
-  "texto": "Capuchino con mini wafles"
+  "texto": "Capuchino con mini wafles",
+  "carta": "Capuchino tradicional con 2 mini wafles"
  },
  {
   "img": "images/sabores/duo-granizados.jpg",
-  "texto": "Granizados de café con miniwafle"
+  "texto": "Granizados de café con miniwafle",
+  "carta": "2 granizados de café de 9 onzas con un miniwafle"
  },
  {
   "img": "images/sabores/duo-avellana-wafebono.jpg",
-  "texto": "Avellana con wafebono"
+  "texto": "Avellana con wafebono",
+  "carta": "Capuchino avellana con wafebono"
  },
  {
   "img": "images/sabores/acomp-wafle-pandebono.jpg",
-  "texto": "Wafle de pandebono"
+  "texto": "Wafle de pandebono",
+  "carta": "Wafle de pandebono"
  },
  {
   "img": "images/sabores/acomp-wafle-especial.jpg",
-  "texto": "Wafle especial"
+  "texto": "Wafle especial",
+  "carta": "Wafle especial"
  },
  {
   "img": "images/sabores/acomp-sandwich-serrano.jpg",
-  "texto": "Sándwich serrano"
+  "texto": "Sándwich serrano",
+  "carta": "Sándwich de jamón serrano"
  },
  {
   "img": "images/sabores/acomp-arepa.jpg",
-  "texto": "Arepa"
+  "texto": "Arepa",
+  "carta": "Arepa de plátano maduro o de maíz"
  }
 ]

@@ -22,3 +22,9 @@ export const vars = (o: Record<string, string>) => o as CSSProperties
 /** Baja suavemente hasta el elemento con ese id. Si no existe, no hace nada. */
 export const irA = (id: string, opts: ScrollIntoViewOptions = {}) =>
   document.getElementById(id)?.scrollIntoView({ behavior: reducirMovimiento ? 'auto' : 'smooth', ...opts })
+
+/** Nombre del aviso que escucha la Carta para mostrar y señalar un producto */
+export const MOSTRAR_EN_CARTA = 'carta:mostrar'
+/** Pide a la Carta que abra la pestaña de ese producto y lo señale. Si la Carta no está en la página, no pasa nada. */
+export const mostrarEnCarta = (nombre: string) =>
+  window.dispatchEvent(new CustomEvent(MOSTRAR_EN_CARTA, { detail: nombre }))

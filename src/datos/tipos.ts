@@ -24,7 +24,8 @@ export interface Negocio {
   DAYS: string[]
   HOUSE: Favorito[]
 }
-export interface Foto { img: string; texto: string }
+/** Foto de «De nuestra cocina». «carta» es el nombre exacto del producto en menu.json (para mostrar el precio y llevar a la carta) */
+export interface Foto { img: string; texto: string; carta?: string }
 
 /** Elemento de la lista plana que usan la carta y el chat */
 export interface Producto {
