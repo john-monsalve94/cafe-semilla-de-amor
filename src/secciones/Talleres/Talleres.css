@@ -1,12 +1,64 @@
-/* Talleres */
+/* Talleres: fondo vino, tarjetas como «etiquetas» con borde dorado y el formulario de reserva al lado */
 .tall{background:radial-gradient(100% 120% at 10% 0%,#7A2430,#3A0A10);color:#fff}
-.tall .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:start}
+.tall .wrap{display:block}
 .tall h2{color:#fff}
 .tall h2 em{color:var(--gold-soft)}
-.tall .intro{opacity:.88;margin-block:1rem 1.6rem;max-width:44ch}
-.taller{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:1.1rem 1.3rem;margin-bottom:.9rem}
-.taller h3{font-size:1.2rem}
-.taller .pr{font-family:var(--f-display);font-size:1.5rem;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.tall .kicker.izq{color:var(--gold-soft);margin:0 0 1rem}
+.tall .intro{opacity:.88;margin-top:1rem;max-width:52ch}
+.tall-head{margin-bottom:2.2rem}
+
+/* Dos columnas: tarjetas a la izquierda, formulario a la derecha (se queda quieto al bajar) */
+.tall-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:2rem;align-items:start}
+.tall-grid > .card{position:sticky;top:96px}
+.talleres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+
+/* ── Tarjeta de cada taller ── */
+.tcard{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.75rem;padding:1.4rem 1.3rem 1.3rem;border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(231,199,119,.28);
+  transition:translate .35s var(--ease-out),border-color .3s,box-shadow .35s var(--ease-out),background-color .3s}
+/* Puntada punteada por dentro, como las etiquetas de papel del resto de la página */
+.tcard::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(231,199,119,.18);border-radius:10px;pointer-events:none}
+/* Brillo que cruza la tarjeta al pasar el mouse */
+.tcard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(231,199,119,.16) 50%,transparent 65%);transform:translateX(-120%)}
+.tcard:hover,.tcard:focus-within{border-color:var(--gold-soft);box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.tcard.activo{border-color:var(--gold-soft);background-color:rgba(231,199,119,.06)}
+.tcard h3{font-size:1.3rem;line-height:1.15;padding-right:2.4rem}
+.tcard .btn{margin-top:auto;width:100%;text-transform:none}
+
+/* Número grande y suave en la esquina */
+.tcard .num{position:absolute;top:.7rem;right:1rem;font-family:var(--f-display);font-style:italic;font-size:2.4rem;line-height:1;color:rgba(231,199,119,.22)}
+
+/* Medalla dorada con el dibujo del taller */
+.medalla{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:var(--gold-soft);
+  background:radial-gradient(circle at 35% 30%,rgba(231,199,119,.22),rgba(231,199,119,.05));border:1.5px solid rgba(231,199,119,.55)}
+.medalla svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+
+/* Datos (horario, duración, día) como etiquetas pequeñas */
+.datos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.datos li{font-size:.78rem;padding:.2rem .65rem;border-radius:99px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.9)}
+
+/* Selector Individual / Pareja: el elegido se pinta de dorado */
+.modos{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.modos button{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.55rem .75rem;border-radius:10px;cursor:pointer;text-align:left;
+  background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.18);color:#fff;transition:background-color .25s,border-color .25s,color .25s,transform .15s}
+.modos button span{font-size:.72rem;text-transform:capitalize;opacity:.8}
+.modos button b,.precio b{font-family:var(--f-display);font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.modos button:hover{border-color:rgba(231,199,119,.6)}
+.modos button:active{transform:scale(.97)}
+.modos button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--wine-deep)}
+.modos button[aria-pressed="true"] span{opacity:1}
+.precio{display:flex;flex-direction:column;gap:.1rem;padding:.55rem .75rem;border-radius:10px;border:1.5px solid rgba(231,199,119,.4)}
+.precio span{font-size:.72rem;opacity:.8}
+.precio b{color:var(--gold-soft)}
+
+/* Etiqueta «En tu reserva» cuando ese taller está elegido en el formulario */
+.en-reserva{position:absolute;top:1.1rem;left:5.6rem;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--wine-deep);background:var(--gold-soft);padding:.15rem .55rem;border-radius:99px}
+
+/* Aviso para separar el cupo */
+.cupo{display:flex;align-items:center;gap:.6rem;margin-top:1.1rem;font-size:.9rem;color:rgba(255,255,255,.88)}
+.cupo svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--gold-soft);stroke-width:1.8;stroke-linecap:round}
+
+/* Formulario (también lo usan otras partes: .card, .row2, .msg, .note) */
 .card{background:var(--card);color:var(--ink);border-radius:var(--radius);padding:1.7rem;min-width:0}
 .card h3{font-size:1.6rem;color:var(--wine)}
 form.res{display:grid;gap:.8rem;margin-top:1rem}
@@ -14,3 +66,34 @@ form.res{display:grid;gap:.8rem;margin-top:1rem}
 .msg{font-size:.9rem;padding:.7rem .9rem;border-left:3px solid var(--wine);background:var(--blush);margin-top:.8rem}
 .note{font-size:.82rem;color:var(--muted)}
 
+/* ── Animaciones (solo si la persona no pidió reducir el movimiento) ── */
+@media (prefers-reduced-motion:no-preference){
+  .tcard:hover{translate:0 -6px}
+  .tcard:hover::after{transform:translateX(120%);transition:transform .9s var(--ease-out)}
+  .medalla{transition:transform .5s var(--ease-out)}
+  .tcard:hover .medalla{transform:rotate(-8deg) scale(1.06)}
+  /* Cada dibujo tiene su propia «vida»: vapor que sube, llama que titila, gota que cae y cuchara que prueba */
+  .vapor{animation:vapor 2.8s ease-in-out infinite}
+  .vapor.b{animation-delay:1s}
+  .llama{transform-origin:24px 40px;animation:llama 1.6s ease-in-out infinite}
+  .llama.b{animation-duration:1.1s;animation-delay:.2s}
+  .gota{animation:gota 1.8s ease-in infinite}
+  .cuchara{transform-origin:28px 18px;animation:cuchara 3.2s ease-in-out infinite}
+  .modos button[aria-pressed="true"] b{animation:precio .35s var(--ease-out)}
+  .en-reserva{animation:sello .45s cubic-bezier(.34,1.56,.64,1)}
+}
+@keyframes vapor{0%{transform:translateY(4px);opacity:0}40%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
+@keyframes llama{0%,100%{transform:scale(1,1)}30%{transform:scale(.94,1.08)}60%{transform:scale(1.05,.95)}}
+@keyframes gota{0%{transform:translateY(-2px);opacity:0}20%{opacity:1}80%{transform:translateY(8px);opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes cuchara{0%,100%{transform:rotate(0)}40%{transform:rotate(-18deg) translate(-2px,4px)}60%{transform:rotate(-18deg) translate(-2px,4px)}}
+@keyframes precio{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes sello{from{transform:scale(1.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+
+/* ── Pantallas más pequeñas ── */
+@media (max-width:900px){
+  .tall-grid{grid-template-columns:1fr}
+  .tall-grid > .card{position:static}
+}
+@media (max-width:560px){
+  .talleres{grid-template-columns:1fr}
+}
