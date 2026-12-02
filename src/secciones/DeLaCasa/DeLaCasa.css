@@ -1,6 +1,6 @@
 /* De la casa: formato revista. Una foto grande a la izquierda y dos apiladas a la derecha.
-   Las medidas (2 columnas a 1 y ancho máximo) hacen que las tres tarjetas sean verticales como las fotos. */
-.picks{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.2rem;max-width:880px;margin-inline:auto}
+   Las medidas (columnas 2,12 a 1 y ancho máximo) dan a cada tarjeta casi la misma forma de su foto, para que no sobre fondo. */
+.picks{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(0,1fr);gap:1.2rem;max-width:880px;margin-inline:auto}
 .pick.grande{grid-row:1 / span 2}
 
 /* Tarjeta sin foto (respaldo con ícono) */
@@ -39,7 +39,8 @@
   .pick.con-foto:hover .foto,.pick.con-foto:focus-within .foto{transform:none}
 }
 
-.pick.grande.con-foto{aspect-ratio:3/4}
+/* Las tarjetas pequeñas tienen la forma exacta de su foto (--forma); la grande toma el alto de las dos */
+.pick.con-foto:not(.grande){aspect-ratio:var(--forma,3/4)}
 .pick.grande h3{font-size:clamp(1.8rem,3vw,2.4rem)}
 .pick.grande .p{font-size:1.9rem}
 .pick.con-foto:not(.grande) .velo{padding:2rem 1.1rem 1rem}
@@ -50,5 +51,5 @@
 @media (max-width:900px){
   .picks{grid-template-columns:1fr;max-width:460px}
   .pick.grande{grid-row:auto}
-  .pick.con-foto{aspect-ratio:3/4}
+  .pick.con-foto{aspect-ratio:var(--forma,3/4)}
 }

@@ -4,15 +4,16 @@
 import { NEGOCIO, PRODUCTOS } from '../../datos'
 import Encabezado from '../../compartido/Encabezado'
 import Revelar from '../../compartido/Revelar'
-import { cop, img } from '../../compartido/utilidades'
+import { cop, img, vars } from '../../compartido/utilidades'
 import './DeLaCasa.css'
 
 // Foto de cada producto de la casa (están en public/images/casa/).
 // Si un producto no tiene foto aquí, la tarjeta muestra su ícono de siempre.
-const FOTOS: Record<string, { ruta: string; alt: string }> = {
-  'Capuchino Semilla de Amor': { ruta: 'images/casa/casa-capuchino.webp', alt: 'Capuchino con arte de corazón y mini wafles con arequipe' },
-  'Latte Semilla de Amor': { ruta: 'images/casa/casa-latte.webp', alt: 'Latte en taza rosada con arepa' },
-  'Granizado Semilla de Amor': { ruta: 'images/casa/casa-granizado.webp', alt: 'Granizado de café con crema, el logo de la casa y un wafle' },
+// `forma` es ancho/alto de la foto: la tarjeta toma esa misma forma para que no sobre fondo.
+const FOTOS: Record<string, { ruta: string; alt: string; forma: string }> = {
+  'Capuchino Semilla de Amor': { ruta: 'images/casa/casa-capuchino.webp', alt: 'Capuchino con arte de corazón y mini wafles con arequipe', forma: '895 / 1120' },
+  'Latte Semilla de Amor': { ruta: 'images/casa/casa-latte.webp', alt: 'Latte en taza rosada con arepa', forma: '895 / 1120' },
+  'Granizado Semilla de Amor': { ruta: 'images/casa/casa-granizado.webp', alt: 'Granizado de café con crema, el logo de la casa y un wafle', forma: '864 / 1152' },
 }
 
 export default function DeLaCasa() {
@@ -26,7 +27,7 @@ export default function DeLaCasa() {
           const foto = FOTOS[it.n]
           const clases = 'pick' + (foto ? ' con-foto' : '') + (k === 0 ? ' grande' : '')
           return (
-            <Revelar como="article" className={clases} retraso={k * 0.14} key={h.n}>
+            <Revelar como="article" className={clases} retraso={k * 0.14} key={h.n} style={foto ? vars({ '--forma': foto.forma }) : undefined}>
               {foto
                 ? <img className="foto" src={img(foto.ruta)} alt={foto.alt} loading="lazy" />
                 : <div className="circ" dangerouslySetInnerHTML={{ __html: h.icon }} />}
