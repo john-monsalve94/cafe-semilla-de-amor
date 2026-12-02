@@ -2,9 +2,10 @@
 // Título a la izquierda; a la derecha el primero en grande y los otros dos más pequeños, apilados.
 // Las fotos se ven completas, tal cual (sin recorte ni zoom). Con mouse aparece la descripción; en celular se ve siempre.
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { NEGOCIO, PRODUCTOS } from '../../datos'
 import Revelar from '../../compartido/Revelar'
-import { cop, img, vars } from '../../compartido/utilidades'
+import { cop, img, reducirMovimiento, vars } from '../../compartido/utilidades'
 import './DeLaCasa.css'
 
 // Foto de cada producto de la casa (están en public/images/casa/).
@@ -46,6 +47,24 @@ export default function DeLaCasa() {
   }
 
   const total = NEGOCIO.HOUSE.length
+
+  // Computador: cada cierto tiempo otra bebida pasa al puesto grande (capuchino → latte → granizado → …).
+  // Se pausa mientras el mouse o el teclado están sobre las fotos, para que el cliente pueda leer tranquilo.
+  const [destacado, setDestacado] = useState(0)
+  const pausa = useRef(false)
+  useEffect(() => {
+    const escritorio = window.matchMedia('(min-width: 901px)')
+    if (reducirMovimiento) return
+    const reloj = setInterval(() => {
+      if (pausa.current || !escritorio.matches || document.hidden) return
+      const cambiar = () => flushSync(() => setDestacado(d => (d + 1) % total))
+      // View Transitions: el navegador anima solo el cambio de tamaño y de lugar.
+      // Si no lo soporta, el cambio igual ocurre, solo que sin animación.
+      if (document.startViewTransition) document.startViewTransition(cambiar)
+      else cambiar()
+    }, 6000)
+    return () => clearInterval(reloj)
+  }, [total])
   return (
     <section><div className="wrap">
       <div className="casa">
@@ -55,14 +74,16 @@ export default function DeLaCasa() {
         <h2>Los que llevan <em>nuestro nombre</em></h2>
         <p>Tres bebidas creadas aquí, con el sello de Semilla de Amor. Pídelas en la barra o agrégalas a tu pedido desde la carta.</p>
       </Revelar>
-      <div className={'picks' + (enVista && !deslizo ? ' asomar' : '')} ref={pista} onScroll={alDeslizar}>
+      <div className={'picks' + (enVista && !deslizo ? ' asomar' : '')} ref={pista} onScroll={alDeslizar}
+        onMouseEnter={() => (pausa.current = true)} onMouseLeave={() => (pausa.current = false)}
+        onFocus={() => (pausa.current = true)} onBlur={() => (pausa.current = false)}>
         {NEGOCIO.HOUSE.map((h, k) => {
           const it = PRODUCTOS.find(i => i.n === h.n)
           if (!it) return null
           const foto = FOTOS[it.n]
-          const clases = 'pick' + (foto ? ' con-foto' : '') + (k === 0 ? ' grande' : '') + (k === actual ? ' activa' : '')
+          const clases = 'pick' + (foto ? ' con-foto' : '') + (k === destacado ? ' grande' : '') + (k === actual ? ' activa' : '')
           return (
-            <Revelar como="article" className={clases} retraso={k * 0.14} key={h.n} style={foto ? vars({ '--forma': foto.forma }) : undefined}>
+            <Revelar como="article" className={clases} retraso={k * 0.14} key={h.n} style={vars({ ...(foto ? { '--forma': foto.forma } : {}), '--orden': String((k - destacado + total) % total), viewTransitionName: 'casa-' + k })}>
               {foto
                 ? <img className="foto" src={img(foto.ruta)} alt={foto.alt} loading="lazy" />
                 : <div className="circ" dangerouslySetInnerHTML={{ __html: h.icon }} />}
