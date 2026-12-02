@@ -1,18 +1,18 @@
 // «De la casa»: los tres productos que llevan el nombre del café, en formato revista.
 // El primero va en grande (a la izquierda) y los otros dos más pequeños, apilados a la derecha.
-// Con mouse, al pasar sobre una foto hace zoom suave y aparece la descripción; en celular la descripción se ve siempre.
+// Las fotos se ven completas, tal cual (sin recorte ni zoom). Con mouse aparece la descripción; en celular se ve siempre.
 import { NEGOCIO, PRODUCTOS } from '../../datos'
 import Encabezado from '../../compartido/Encabezado'
 import Revelar from '../../compartido/Revelar'
 import { cop, img } from '../../compartido/utilidades'
 import './DeLaCasa.css'
 
-// Foto de cada producto de la casa (están en public/images/sabores/). `pos` ajusta qué parte de la foto se ve al recortar.
+// Foto de cada producto de la casa (están en public/images/casa/).
 // Si un producto no tiene foto aquí, la tarjeta muestra su ícono de siempre.
-const FOTOS: Record<string, { ruta: string; alt: string; pos: string }> = {
-  'Capuchino Semilla de Amor': { ruta: 'images/sabores/duo-capuchino-wafles.jpg', alt: 'Capuchino con arte de corazón y mini wafles', pos: 'center 40%' },
-  'Latte Semilla de Amor': { ruta: 'images/sabores/duo-latte-arepa.jpg', alt: 'Latte en taza rosada con arepa de plátano maduro', pos: 'center 45%' },
-  'Granizado Semilla de Amor': { ruta: 'images/sabores/duo-granizados.jpg', alt: 'Dos granizados de café con el logo de la casa y un miniwafle', pos: 'center 90%' },
+const FOTOS: Record<string, { ruta: string; alt: string }> = {
+  'Capuchino Semilla de Amor': { ruta: 'images/casa/casa-capuchino.webp', alt: 'Capuchino con arte de corazón y mini wafles con arequipe' },
+  'Latte Semilla de Amor': { ruta: 'images/casa/casa-latte.webp', alt: 'Latte en taza rosada con arepa' },
+  'Granizado Semilla de Amor': { ruta: 'images/casa/casa-granizado.webp', alt: 'Granizado de café con crema, el logo de la casa y un wafle' },
 }
 
 export default function DeLaCasa() {
@@ -28,7 +28,7 @@ export default function DeLaCasa() {
           return (
             <Revelar como="article" className={clases} retraso={k * 0.14} key={h.n}>
               {foto
-                ? <img className="foto" src={img(foto.ruta)} alt={foto.alt} loading="lazy" style={{ objectPosition: foto.pos }} />
+                ? <img className="foto" src={img(foto.ruta)} alt={foto.alt} loading="lazy" />
                 : <div className="circ" dangerouslySetInnerHTML={{ __html: h.icon }} />}
               <div className="velo">
                 <small>{it.g}</small>
