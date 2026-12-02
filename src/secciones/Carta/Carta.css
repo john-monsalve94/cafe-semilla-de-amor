@@ -16,3 +16,18 @@
 
 /* Carta: descripción bajo cada producto */
 .item .name small{display:block;font-size:.76rem;color:var(--muted);line-height:1.35;margin-top:.1rem}
+
+/* Botón «+» de cada producto: agrega al pedido y muestra ✓ un momento */
+.item{align-items:center}
+.item .add{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;margin-left:.3rem;border-radius:50%;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font:600 1.15rem/1 var(--f-body);cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,transform .2s}
+.item .add:hover{background:var(--wine);color:#fff}
+.item .add:active{transform:scale(.92)}
+.item .add:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.item .add.ok{background:var(--wine);color:#fff;animation:agregado .35s ease}
+/* Talleres: en vez de «+», un botón de texto para reservar por WhatsApp */
+.item .add.reservar{width:auto;height:30px;padding:0 .8rem;border-radius:99px;font-size:.8rem}
+@keyframes agregado{50%{transform:scale(1.15)}}
+
+/* Resumen del pedido bajo las pestañas: lleva directo al tiquete */
+.menu-side .ver-pedido{width:100%;font-size:.85rem;padding:.7rem 1rem}
+@media (prefers-reduced-motion:reduce){.item .add,.item .add.ok{transition:none;animation:none}}

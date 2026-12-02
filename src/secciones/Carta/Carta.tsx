@@ -1,33 +1,62 @@
-// La carta de la cafetería: pestañas por categoría y buscador
-import { useState } from 'react'
-import { MENU, PRODUCTOS } from '../../datos'
+// La carta de la cafetería: pestañas por categoría, buscador y botón «+» para agregar al pedido.
+// Los talleres no van al pedido (tienen fecha y cupos): llevan un botón para reservar por WhatsApp.
+import { useEffect, useState } from 'react'
+import { MENU, NEGOCIO, PRODUCTOS } from '../../datos'
 import type { ItemCarta } from '../../datos/tipos'
 import Encabezado from '../../compartido/Encabezado'
-import { cop, norm } from '../../compartido/utilidades'
+import { lineas, pedido, usePedido } from '../../compartido/pedidoStore'
+import { cop, irA, norm } from '../../compartido/utilidades'
 import './Carta.css'
 
-const Item = ([n, p, d]: ItemCarta) => (
-  <li className="item" key={n}><span className="name">{n}{d && <small>{d}</small>}</span><span className="dots" /><span className="price">{cop(p)}</span></li>
-)
+const TALLERES = 'Talleres', SUSCRIPCION = 'Suscripción'
+
+/** Un producto con su botón. Guarda su propio estado de «Agregado ✓» por un momento */
+function Item({ item: [n, p, d], tab }: { item: ItemCarta; tab: string }) {
+  const [agregado, setAgregado] = useState(false)
+  useEffect(() => {
+    if (!agregado) return
+    const t = setTimeout(() => setAgregado(false), 1400)
+    return () => clearTimeout(t)
+  }, [agregado])
+
+  const reservar = `https://wa.me/${NEGOCIO.PHONE}?text=${encodeURIComponent(`Hola, quiero reservar cupo en: ${n} (${cop(p)}). ¿Qué fechas tienen?`)}`
+
+  return (
+    <li className="item">
+      <span className="name">{n}{d && <small>{d}</small>}</span>
+      <span className="dots" /><span className="price">{cop(p)}</span>
+      {tab === TALLERES
+        ? <a className="add reservar" href={reservar} target="_blank" rel="noopener noreferrer" aria-label={`Reservar ${n} por WhatsApp`}>Reservar</a>
+        : <button type="button" className={'add' + (agregado ? ' ok' : '')} aria-label={`Agregar ${n} al pedido`}
+            onClick={() => { pedido.agregarCarta(n, p, tab === SUSCRIPCION); setAgregado(true) }}>
+            <span aria-hidden="true">{agregado ? '✓' : '+'}</span>
+          </button>}
+    </li>
+  )
+}
 
 export default function Carta() {
   const pestañas = Object.keys(MENU)
   const [tab, setTab] = useState(pestañas[0])
   const [q, setQ] = useState('')
   const buscado = q.trim()
+  const filas = usePedido()
+  const unidades = filas.reduce((a, f) => a + f.qty, 0)
+  const total = lineas(filas).reduce((a, l) => a + l.sub, 0)
 
-  // Con búsqueda: resultados agrupados. Sin búsqueda: los grupos de la pestaña elegida.
-  let grupos: [string, ItemCarta[]][]
+  // Con búsqueda: resultados agrupados (cada producto recuerda su pestaña). Sin búsqueda: los grupos de la pestaña elegida.
+  let grupos: [string, { item: ItemCarta; tab: string }[]][]
   if (buscado) {
-    const por: Record<string, ItemCarta[]> = {}
-    PRODUCTOS.filter(i => !i.cafe && norm(i.n).includes(norm(buscado))).forEach(h => (por[h.g] ||= []).push([h.n, h.p, h.d]))
+    const por: Record<string, { item: ItemCarta; tab: string }[]> = {}
+    PRODUCTOS.filter(i => !i.cafe && norm(i.n).includes(norm(buscado)))
+      .forEach(h => (por[h.g] ||= []).push({ item: [h.n, h.p, h.d], tab: h.tab }))
     grupos = Object.entries(por)
-  } else grupos = Object.entries(MENU[tab])
+  } else grupos = Object.entries(MENU[tab]).map(([g, lista]) => [g, lista.map(item => ({ item, tab }))])
   const hay = grupos.reduce((a, [, l]) => a + l.length, 0)
 
   return (
     <section id="menu"><div className="wrap">
-      <Encabezado etiqueta="La carta" texto="Precios en pesos colombianos.">Para <em>tomar y compartir</em></Encabezado>
+      <Encabezado etiqueta="La carta" texto="Precios en pesos colombianos. Toca «+» para agregar al pedido.">Para <em>tomar y compartir</em></Encabezado>
       <div className="menu-layout">
         <div className="menu-side">
           <label htmlFor="q">Buscar en la carta
@@ -36,11 +65,20 @@ export default function Carta() {
           <div className="tabs" role="tablist">
             {pestañas.map(k => <button type="button" role="tab" key={k} aria-selected={k === tab} onClick={() => { setTab(k); setQ('') }}>{k}</button>)}
           </div>
+          {unidades > 0 && (
+            <button type="button" className="btn ver-pedido" onClick={() => irA('pedido')}>
+              Ver mi pedido · {unidades} {unidades === 1 ? 'producto' : 'productos'} · {cop(total)}
+            </button>
+          )}
         </div>
         <div>
           {buscado && <p className="res-count">{hay ? `${hay} resultado(s) para "${buscado}"` : `Sin resultados para "${buscado}". Prueba con otra palabra.`}</p>}
           <div className="groups">
-            {grupos.map(([g, lista]) => <div className="group" key={g}><h3>{g}</h3><ul>{lista.map(Item)}</ul></div>)}
+            {grupos.map(([g, lista]) => (
+              <div className="group" key={g}><h3>{g}</h3>
+                <ul>{lista.map(({ item, tab: t }) => <Item key={item[0]} item={item} tab={t} />)}</ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -18,3 +18,27 @@ input,select{background:var(--card);border:1.5px solid var(--borde);border-radiu
 .ticket .btn{width:100%}
 .ticket .vacio{color:var(--muted);font-size:.92rem;padding-block:.4rem 0}
 
+
+/* Títulos de cada bloque del pedido */
+.sub-t{font-size:1rem;color:var(--wine);margin:0 0 .6rem}
+.row + .sub-t,.sub-t:not(:first-child){margin-top:1.2rem}
+
+/* Fila de un producto de la carta: nombre, − cantidad +, subtotal y quitar */
+.row.row-carta{grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center}
+.row-carta .nombre{font-weight:500;overflow-wrap:anywhere}
+.row-carta .nombre small{display:inline-block;margin-left:.5rem;padding:.1rem .5rem;border-radius:99px;background:var(--blush);color:var(--wine);font-size:.7rem;font-weight:600}
+.row-carta .precio{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--borde);border-radius:99px}
+.qty button{width:36px;height:36px;border:0;background:transparent;color:var(--wine);font-size:1.1rem;cursor:pointer;border-radius:50%}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty button:focus-visible{outline:3px solid var(--gold)}
+.qty output{min-width:1.8rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.ticket .t-sub{margin:1rem 0 .4rem;font-size:.78rem;font-weight:600;color:var(--wine);text-transform:none}
+
+@media (max-width:600px){
+  .row.row-carta{grid-template-columns:minmax(0,1fr) auto}
+  .row-carta .nombre{grid-column:1/-1}
+  .row-carta .del{grid-column:1/-1}
+}

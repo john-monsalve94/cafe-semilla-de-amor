@@ -314,5 +314,11 @@
     80000
    ]
   ]
+ },
+ "Suscripción": {
+  "Suscripciones de café": [
+   ["Suscripción mensual · 250 g", 20000, "Cada mes, una bolsa de 250 g del café que elijas, molido o en grano."],
+   ["Suscripción mensual · 500 g", 38000, "Cada mes, una bolsa de 500 g del café que elijas, molido o en grano."]
+  ]
  }
 }
