@@ -13,25 +13,25 @@ export default function Sabores() {
       <ul className="sabores">
         {SABORES.map((s, k) => {
           const prod = s.carta ? PRODUCTOS.find(p => p.n === s.carta) : undefined
-          const foto = <span className="foto"><img src={img(s.img)} alt="" loading="lazy" width={300} height={300} /></span>
+          const foto = <span className="sab-foto"><img src={img(s.img)} alt="" loading="lazy" width={300} height={300} /></span>
           return (
             <Revelar como="li" retraso={(k % 4) * 0.08} key={s.img}>
               {prod ? (
-                <button type="button" className="sabor" onClick={() => mostrarEnCarta(prod.n)}
+                <button type="button" className="sab-card" onClick={() => mostrarEnCarta(prod.n)}
                   aria-label={`${s.texto}, ${cop(prod.p)}. Ver en la carta`}>
                   {foto}
                   {/* Leyenda sobre la foto (en celular también muestra el precio) */}
-                  <span className="leyenda" aria-hidden="true">{s.texto}<b>{cop(prod.p)}</b></span>
+                  <span className="sab-leyenda" aria-hidden="true">{s.texto}<b>{cop(prod.p)}</b></span>
                   {/* Etiqueta de precio que cuelga al pasar el mouse */}
-                  <span className="etiqueta" aria-hidden="true">
-                    {prod.tab === 'Duos' && <span className="combo">Combo</span>}
-                    <span className="e-nombre">{s.texto}</span>
-                    <span className="e-precio">{cop(prod.p)}</span>
-                    <span className="e-ir">Ver en la carta →</span>
+                  <span className="sab-tag" aria-hidden="true">
+                    {prod.tab === 'Duos' && <span className="sab-combo">Combo</span>}
+                    <span className="sab-nombre">{s.texto}</span>
+                    <span className="sab-precio">{cop(prod.p)}</span>
+                    <span className="sab-ir">Ver en la carta →</span>
                   </span>
                 </button>
               ) : (
-                <figure className="sabor">{foto}<figcaption className="leyenda">{s.texto}</figcaption></figure>
+                <figure className="sab-card">{foto}<figcaption className="sab-leyenda">{s.texto}</figcaption></figure>
               )}
             </Revelar>
           )

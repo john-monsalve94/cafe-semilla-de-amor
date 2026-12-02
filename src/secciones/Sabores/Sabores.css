@@ -1,48 +1,48 @@
-/* De nuestra cocina: mosaico de fotos. Cada foto es un botón que lleva a su producto en la carta. */
+/* De nuestra cocina: mosaico de fotos. Cada sab-foto es un botón que lleva a su producto en la carta. */
 .sabores{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(4,1fr)}
-.sabor{position:relative;display:block;width:100%;padding:0;margin:0;border:0;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;
+.sab-card{position:relative;display:block;width:100%;padding:0;margin:0;border:0;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;
   background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 10px 26px rgba(58,10,16,.2)}
-figure.sabor{cursor:default}
-.sabor:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.foto{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
-.foto img{width:100%;height:100%;object-fit:cover;display:block}
+figure.sab-card{cursor:default}
+.sab-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sab-foto{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.sab-foto img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* Leyenda sobre la foto: nombre (y en celular, el precio) */
-.leyenda{position:absolute;inset:auto 0 0;padding:2.2rem .8rem .7rem;color:#fff;font-size:.85rem;line-height:1.3;background:linear-gradient(transparent,rgba(40,6,10,.9));display:flex;flex-direction:column;gap:.15rem}
-.leyenda b{font-family:var(--f-display);font-size:1rem;color:var(--gold-soft);font-variant-numeric:tabular-nums;display:none}
+/* Leyenda sobre la sab-foto: nombre (y en celular, el precio) */
+.sab-leyenda{position:absolute;inset:auto 0 0;padding:2.2rem .8rem .7rem;color:#fff;font-size:.85rem;line-height:1.3;background:linear-gradient(transparent,rgba(40,6,10,.9));display:flex;flex-direction:column;gap:.15rem}
+.sab-leyenda b{font-family:var(--f-display);font-size:1rem;color:var(--gold-soft);font-variant-numeric:tabular-nums;display:none}
 
 /* Etiqueta de precio de papel kraft, con hueco y cordón, escondida abajo hasta pasar el mouse */
-.etiqueta{position:absolute;left:50%;bottom:.7rem;width:min(86%,230px);translate:-50% 140%;display:grid;justify-items:center;gap:.1rem;
+.sab-tag{position:absolute;left:50%;bottom:.7rem;width:min(86%,230px);translate:-50% 140%;display:grid;justify-items:center;gap:.1rem;
   padding:1.2rem .8rem .7rem;text-align:center;color:var(--ink);background:#E9D6B4;border-radius:8px 8px 10px 10px;
   box-shadow:0 10px 22px -8px rgba(58,10,16,.55);outline:1px dashed rgba(88,17,26,.3);outline-offset:-5px;transform-origin:50% -12px}
 /* Hueco del cordón */
-.etiqueta::before{content:"";position:absolute;top:.45rem;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--card);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
-/* Cordón que sube hacia la foto */
-.etiqueta::after{content:"";position:absolute;bottom:calc(100% - .8rem);left:50%;width:1.5px;height:1.6rem;background:var(--wine-mid);transform-origin:bottom}
-.e-nombre{font-family:var(--f-display);font-weight:700;font-size:.98rem;line-height:1.15;color:var(--wine)}
-.e-precio{font-family:var(--f-display);font-size:1.35rem;font-weight:700;color:var(--wine-deep);font-variant-numeric:tabular-nums}
-.e-ir{font-size:.72rem;font-weight:600;color:var(--wine-mid)}
-.combo{position:absolute;top:-.55rem;right:-.4rem;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wine-deep);background:var(--gold-soft);padding:.12rem .45rem;border-radius:4px;rotate:8deg}
+.sab-tag::before{content:"";position:absolute;top:.45rem;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--card);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+/* Cordón que sube hacia la sab-foto */
+.sab-tag::after{content:"";position:absolute;bottom:calc(100% - .8rem);left:50%;width:1.5px;height:1.6rem;background:var(--wine-mid);transform-origin:bottom}
+.sab-nombre{font-family:var(--f-display);font-weight:700;font-size:.98rem;line-height:1.15;color:var(--wine)}
+.sab-precio{font-family:var(--f-display);font-size:1.35rem;font-weight:700;color:var(--wine-deep);font-variant-numeric:tabular-nums}
+.sab-ir{font-size:.72rem;font-weight:600;color:var(--wine-mid)}
+.sab-combo{position:absolute;top:-.55rem;right:-.4rem;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wine-deep);background:var(--gold-soft);padding:.12rem .45rem;border-radius:4px;rotate:8deg}
 
-/* Con mouse: la foto se encoge hacia arriba y baja la etiqueta balanceándose */
+/* Con mouse: la sab-foto se encoge hacia arriba y baja la sab-tag balanceándose */
 @media (hover:hover) and (pointer:fine){
-  .foto{transition:inset .45s var(--ease-out),border-radius .45s var(--ease-out)}
-  .foto img{transition:transform .6s var(--ease-out)}
-  .leyenda{transition:opacity .25s}
-  .etiqueta{transition:translate .5s cubic-bezier(.34,1.4,.64,1)}
-  .sabor:is(:hover,:focus-visible) .foto{inset:.55rem .55rem 42%;border-radius:10px}
-  .sabor:is(:hover,:focus-visible) .foto img{transform:scale(1.08)}
-  .sabor:is(:hover,:focus-visible) .leyenda{opacity:0}
-  .sabor:is(:hover,:focus-visible) .etiqueta{translate:-50% 0}
+  .sab-foto{transition:inset .45s var(--ease-out),border-radius .45s var(--ease-out)}
+  .sab-foto img{transition:transform .6s var(--ease-out)}
+  .sab-leyenda{transition:opacity .25s}
+  .sab-tag{transition:translate .5s cubic-bezier(.34,1.4,.64,1)}
+  .sab-card:is(:hover,:focus-visible) .sab-foto{inset:.55rem .55rem 42%;border-radius:10px}
+  .sab-card:is(:hover,:focus-visible) .sab-foto img{transform:scale(1.08)}
+  .sab-card:is(:hover,:focus-visible) .sab-leyenda{opacity:0}
+  .sab-card:is(:hover,:focus-visible) .sab-tag{translate:-50% 0}
 }
-/* Sin mouse (celular): no hay «pasar por encima», así que el precio va en la leyenda y la etiqueta no se usa */
+/* Sin mouse (celular): no hay «pasar por encima», así que el precio va en la sab-leyenda y la sab-tag no se usa */
 @media (hover:none),(pointer:coarse){
-  .leyenda b{display:block}
-  .etiqueta{display:none}
+  .sab-leyenda b{display:block}
+  .sab-tag{display:none}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
-  .sabor:is(:hover,:focus-visible) .etiqueta{animation:columpio 1.3s ease-out .3s}
-  .sabor:active{scale:.98}
+  .sab-card:is(:hover,:focus-visible) .sab-tag{animation:columpio 1.3s ease-out .3s}
+  .sab-card:active{scale:.98}
 }
 @keyframes columpio{0%{transform:rotate(0)}20%{transform:rotate(6deg)}45%{transform:rotate(-4deg)}70%{transform:rotate(2deg)}100%{transform:rotate(0)}}
 
