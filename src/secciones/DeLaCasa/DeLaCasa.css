@@ -64,12 +64,13 @@
   .casa .picks{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;
     margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.4rem max(16px,env(safe-area-inset-left,0px)) .8rem;scrollbar-width:none}
   .casa .picks::-webkit-scrollbar{display:none}
-  .pick.con-foto,.pick.grande.con-foto{flex:0 0 88%;max-width:420px;aspect-ratio:auto;display:flex;flex-direction:column;scroll-snap-align:center;background:var(--wine-deep)}
+  /* El alto lo da el contenido (foto + texto): sin «aspect-ratio», que cortaba el panel por abajo */
+  .pick.con-foto,.pick.grande.con-foto,.pick.con-foto:not(.grande){flex:0 0 88%;max-width:420px;aspect-ratio:auto;display:flex;flex-direction:column;scroll-snap-align:center;background:var(--wine-deep)}
   /* La foto ya no va de fondo: ocupa la parte de arriba con la forma del capuchino */
   .pick.con-foto .foto{position:static;height:auto;aspect-ratio:895 / 1120;object-fit:cover;z-index:0}
   /* Panel del texto: una hoja vino que sube un poco sobre la foto, con brillo dorado y el número de fondo */
   .pick.con-foto .velo,.pick.con-foto:not(.grande) .velo{position:relative;flex:1;margin-top:-26px;border-radius:26px 26px 0 0;
-    padding:1.5rem 1.35rem 1.4rem;align-content:start;overflow:hidden;
+    padding:1.5rem 1.35rem 1.6rem;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;
     background:radial-gradient(120% 70% at 100% 0%,rgba(231,199,119,.22),transparent 60%),linear-gradient(165deg,var(--wine-mid),var(--wine-deep) 70%);
     box-shadow:0 -10px 24px -12px rgba(40,6,10,.6)}
   /* Línea dorada fina arriba del panel */
@@ -91,6 +92,10 @@
     border:1.5px solid var(--gold-soft);color:var(--gold-soft);text-decoration:none;font-size:.88rem}
   .pick.con-foto .ver span{animation:empuja 1.4s ease-in-out infinite}
   @keyframes empuja{50%{transform:translateX(4px)}}
+  /* El botón siempre queda al fondo de la tarjeta: así los tres se alinean aunque un texto sea más largo */
+  .pick.con-foto .extra,.pick.con-foto .extra > div{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+  .pick.con-foto .desc{margin-bottom:1.1rem}
+  .pick.con-foto .ver{margin-top:auto}
 
   /* Al quedar una tarjeta al frente, su texto entra escalonado y el sello del precio cae */
   .pick.activa .velo > *:not(.num){animation:subeTexto .55s var(--ease-out) both}
