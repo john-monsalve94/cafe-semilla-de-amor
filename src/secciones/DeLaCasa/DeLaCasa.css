@@ -51,18 +51,20 @@
 .pick.con-foto:not(.grande) h3{font-size:1.2rem}
 .pick.con-foto:not(.grande) .p{font-size:1.25rem}
 
-/* Celular y tablet: el título arriba y las fotos debajo */
+/* Celular y tablet: el título arriba y las fotos en un carrusel que se desliza hacia la derecha.
+   Todas las tarjetas miden igual (la forma del capuchino) y la foto llena la tarjeta. */
 @media (max-width:900px){
   .casa{grid-template-columns:1fr}
   .casa-intro{text-align:center;justify-self:center}
   .casa-intro p:not(.kicker){margin-inline:auto}
-  /* El capuchino grande arriba y los otros dos lado a lado abajo: así no queda tan largo */
   /* «.casa .picks» le gana a una regla vieja de estilos/animaciones.css que ponía una sola columna */
-  .casa .picks{grid-template-columns:1fr 1fr;gap:.8rem;max-width:520px;width:100%;margin-inline:auto}
-  .pick.grande{grid-row:auto;grid-column:1 / -1}
-  .pick.con-foto{aspect-ratio:var(--forma,3/4)}
-  .pick.con-foto:not(.grande) .velo{padding:1.6rem .8rem .8rem}
-  .pick.con-foto:not(.grande) h3{font-size:1rem}
-  .pick.con-foto:not(.grande) .p{font-size:1.05rem}
-  .pick.con-foto:not(.grande) small{font-size:.62rem}
+  .casa .picks{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1rem;
+    margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:.4rem max(16px,env(safe-area-inset-left,0px)) 1.4rem;scrollbar-width:none}
+  .casa .picks::-webkit-scrollbar{display:none}
+  .pick.con-foto,.pick.grande.con-foto{flex:0 0 82%;max-width:380px;aspect-ratio:895 / 1120;scroll-snap-align:center}
+  .pick.con-foto .foto{object-fit:cover}
+  /* Mismo tamaño de letra en las tres tarjetas */
+  .pick.con-foto:not(.grande) .velo{padding:3rem 1.6rem 1.4rem}
+  .pick.con-foto:not(.grande) h3{font-size:clamp(1.35rem,2vw,1.7rem)}
+  .pick.con-foto:not(.grande) .p{font-size:1.5rem}
 }
