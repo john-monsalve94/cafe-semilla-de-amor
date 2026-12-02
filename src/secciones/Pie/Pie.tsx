@@ -7,7 +7,7 @@ export default function Pie() {
     <footer><div className="wrap">
       <div className="foot-cols">
         <div><b>Café Semilla de Amor</b>Tienda de café de especialidad.<br />Café de productores caucanos.</div>
-        <div><b>Horario</b>Lunes a viernes 8:30 a. m. a 7:30 p. m.<br />Sábado 11 a. m. a 7 p. m.</div>
+        <div><b>Horario</b>Lunes a viernes 8:00 a. m. a 7:30 p. m.<br />Sábado 11 a. m. a 8 p. m.<br />Domingo 1 p. m. a 7 p. m.</div>
         <div><b>Contacto</b>Pedidos: 313 582 7664 · 313 605 6922<br />Carrera Octava #3-77, Popayán<br /></div>
       </div>
       <div style={{display:'flex', justifyContent:'center', gap:'1rem', marginTop:'1rem'}}>

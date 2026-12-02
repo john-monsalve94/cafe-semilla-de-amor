@@ -24,7 +24,7 @@ export function responder(q: string): string {
   const t = norm(q)
   const cafe = CAFES.find(p => norm(p.name).split(/[^a-z]+/).some(w => w.length > 3 && w !== 'castillo' && t.includes(w)))
   if (cafe && /nota|sabor|aroma|acidez|perfil|como es|que es/.test(t)) return `${cafe.name}\nAroma: ${cafe.aroma}\nAcidez: ${cafe.acidez ?? '—'}\nNotas: ${cafe.notas.join(', ')}\nProceso: ${cafe.process}`
-  if (/hora|abre|abren|cierra|cierran|horario/.test(t)) return estadoAbierto().texto + '.\nLunes a viernes 8:30 a. m. a 7:30 p. m. Sábado 11 a. m. a 7 p. m.'
+  if (/hora|abre|abren|cierra|cierran|horario/.test(t)) return estadoAbierto().texto + '.\nLunes a viernes 8:00 a. m. a 7:30 p. m. Sábado 11 a. m. a 8 p. m. Domingo 1 p. m. a 7 p. m.'
   if (/direcc|ubic|donde|queda|llegar/.test(t)) return 'Carrera Octava #3-77, centro de Popayán. Hay un botón de Google Maps en "Visítanos".'
   if (/whatsapp|telefono|celular|contacto|instagram/.test(t)) return 'Pedidos: 313 582 7664 o 313 605 6922.\nInstagram: @semilladeamorcafe'
   if (/taller|aprender|catar|cata/.test(t)) return 'Talleres:\n' + lista(PRODUCTOS.filter(i => i.tab === 'Talleres')) + '\nPuedes reservar en la sección "Talleres".'

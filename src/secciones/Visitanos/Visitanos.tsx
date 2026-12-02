@@ -19,7 +19,7 @@ export default function Visitanos() {
               return <tr key={d} className={d === dia ? 'today' : ''}><td>{NEGOCIO.DAYS[d]}</td><td>{h ? `${fmtH(h[0])} a ${fmtH(h[1])}` : 'Cerrado'}</td></tr>
             })}
           </tbody></table>
-          <p className="note" style={{ marginTop: '.7rem' }}>Domingo: por confirmar.</p>
+          {/* <p className="note" style={{ marginTop: '.7rem' }}>Domingo: por confirmar.</p> */}
         </Revelar>
         <Revelar className="vcard" retraso={0.12}>
           <h3>Cómo encontrarnos</h3>
