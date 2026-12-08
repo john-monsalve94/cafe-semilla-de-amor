@@ -107,7 +107,7 @@
   ],
   "band": "#9B3A4A",
   "prices": {
-   "250": 60000
+   "250": 65000
   },
   "img": "images/cafes/et-lychee.jpg",
   "antojo": "Exótico",
@@ -141,5 +141,48 @@
   "antojo": "Delicado",
   "pregunta": "¿Buscas un café delicado y exclusivo?",
   "paraTi": "Descubre este Geisha, cultivado con orgullo por mujeres productoras en la Sierra del Cauca, con notas sofisticadas a limoncillo, manzanilla y té negro."
+ },
+  {
+  "id": "papayo",
+  "name": "Papayo · Piendamó",
+  "chip": "Línea exclusiva",
+  "process": "Finca El Paraíso · vereda Los Arados · 1.920 m s. n. m. · molido o en grano",
+  "aroma": "Delicado, floral, cítrico y aromático",
+  "acidez": "Brillante, jugosa y compleja",
+  "notas": [
+   "Floral",
+   "Cítrico",
+   "Delicado"
+  ],
+  "band": "#C0392B",
+  "prices": {
+   "250": 65000
+  },
+ 
+  "foto": "images/cafes/bolsa-papayo.webp",
+  "antojo": "Floral",
+  "pregunta": "¿Buscas un café delicado y floral?",
+  "paraTi": "El Papayo es una mutación originaria del Huila. Cultivado en Piendamó sobre 1.920 m s. n. m., en suelos volcánicos y clima húmedo, desarrolla una taza más fina y cítrica, con notas florales y una acidez brillante y jugosa."
+ },
+  {
+  "id": "m03",
+  "name": "Castillo M03 · Piendamó",
+  "chip": "Línea exclusiva",
+  "process": "Doble fermentación anaeróbica · 72 horas · lavado con choque térmico · Finca El Paraíso · 1.920 m s. n. m. · molido o en grano",
+  "aroma": "Floral, aromático y picante",
+  "acidez": "Láctica",
+  "notas": [
+   "Leche de coco",
+   "Canela",
+   "Lima"
+  ],
+  "band": "#D4A017",
+  "prices": {
+   "250": 65000
+  },
+  "foto": "images/cafes/bolsa-castillo-m03.webp",
+  "antojo": "Especiado",
+  "pregunta": "¿Te atreves con un café especiado y cremoso?",
+  "paraTi": "El Castillo M03 pasa por una doble fermentación anaeróbica de 72 horas con la levadura Kluyveromyces lactis, que le da una acidez láctica y una taza cremosa con notas a leche de coco, canela y lima. Edición limitada de la Finca El Paraíso, en Piendamó, Cauca."
  }
 ]

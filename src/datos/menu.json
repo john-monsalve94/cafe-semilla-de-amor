@@ -1,4 +1,28 @@
 {
+    "Bolsas sorpresa":{
+    "Para regalar":[
+    [
+        "Bolsas sorpresa Exótico · en grano",
+        100000,
+        "3 bolsas de 125 g · mínimo 2 exóticos (Lychee, M03 o Papayo) y uno de la casa"
+    ],
+    [
+        "Bolsas sorpresa Exótico · molido",
+        100000,
+        "3 bolsas de 125 g · mínimo 2 exóticos (Lychee, M03 o Papayo) y uno de la casa"
+    ],
+    [
+        "Bolsas sorpresa Selección · en grano",
+        50000,
+        "3 bolsas de 125 g · entre Bourbon, Castillo suave lavado, Castillo natural o Geisha"
+    ],
+    [
+        "Bolsas sorpresa Selección · molido",
+        50000,
+        "3 bolsas de 125 g · entre Bourbon, Castillo suave lavado, Castillo natural o Geisha"
+    ]
+    ]
+    },
  "Calientes": {
   "Bebidas calientes": [
    [
