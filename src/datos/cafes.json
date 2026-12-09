@@ -38,7 +38,8 @@
   ],
   "band": "#58111A",
   "prices": {
-   "250": 35000
+   "250": 35000,
+   "500": 65000
   },
   "img": "images/cafes/et-bourbon.jpg",
   "foto": "images/cafes/bolsa-bourbon.webp",
@@ -107,6 +108,7 @@
   ],
   "band": "#9B3A4A",
   "prices": {
+   "125":35000,
    "250": 65000
   },
   "img": "images/cafes/et-lychee.jpg",
@@ -156,6 +158,7 @@
   ],
   "band": "#C0392B",
   "prices": {
+   "125":35000,
    "250": 65000
   },
  
@@ -178,6 +181,7 @@
   ],
   "band": "#D4A017",
   "prices": {
+   "125":35000,
    "250": 65000
   },
   "foto": "images/cafes/bolsa-castillo-m03.webp",
