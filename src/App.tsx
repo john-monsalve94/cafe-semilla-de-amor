@@ -17,6 +17,7 @@ import Galeria from './secciones/Galeria/Galeria'
 import Visitanos from './secciones/Visitanos/Visitanos'
 import Pie from './secciones/Pie/Pie'
 import Chat from './secciones/Chat/Chat'
+import Promocion from './secciones/Promocion/Promocion'
 
 export default function App() {
   return (
@@ -40,6 +41,7 @@ export default function App() {
       </main>
       <Pie />
       <Chat />
+      <Promocion />
     </>
   )
 }

@@ -39,3 +39,11 @@ export interface Producto {
   tab: string    // pestaña
   cafe?: Cafe    // si es un café en bolsa
 }
+
+export interface Promocion {
+  imagen: string
+  texto: string
+  hasta: string
+  desde?: string
+  pestaña?: string
+}

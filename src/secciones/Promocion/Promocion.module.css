@@ -1,0 +1,68 @@
+/* Fondo oscuro que tapa la página */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(30, 10, 12, .65);
+  animation: aparecer .3s ease-out;
+}
+
+/* La tarjeta */
+.ventana {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: 92vh;
+  overflow: auto;
+  display: grid;
+  gap: .9rem;
+  justify-items: center;
+  padding: 1rem;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .5);
+  animation: subir .35s var(--ease-out);
+}
+
+.ventana img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+}
+
+.ventana :global(.btn) { width: 100%; }
+
+/* La ✕ en la esquina, encima de la foto */
+.cerrar {
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: var(--wine);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.cerrar:hover { background: #fff; }
+
+/* Letra pequeña */
+.fin {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+@keyframes aparecer { from { opacity: 0 } }
+@keyframes subir { from { opacity: 0; transform: translateY(16px) scale(.97) } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo, .ventana { animation: none; }
+}

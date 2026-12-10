@@ -52,6 +52,7 @@ export default function Carta() {
     const mostrar = (e: Event) => {
       const nombre = (e as CustomEvent<string>).detail
       const prod = PRODUCTOS.find(x => x.n === nombre)
+      if (MENU[nombre]) { setQ(''); setTab(nombre); irA('menu'); return }
       if (!prod) { irA('menu'); return }
       setQ(''); setTab(prod.tab); setSenalado(nombre)
     }

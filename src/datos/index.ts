@@ -3,12 +3,14 @@ import menuJson from './menu.json'
 import cafesJson from './cafes.json'
 import negocioJson from './negocio.json'
 import saboresJson from './sabores.json'
-import type { Cafe, ItemCarta, Negocio, Foto, Producto } from './tipos'
+import promocionesJson from './promociones.json'
+import type { Cafe, ItemCarta, Negocio, Foto, Producto, Promocion } from './tipos'
 
 export const MENU = menuJson as unknown as Record<string, Record<string, ItemCarta[]>>
 export const CAFES = cafesJson as unknown as Cafe[]
 export const NEGOCIO = negocioJson as unknown as Negocio
 export const SABORES = saboresJson as Foto[]
+export const PROMOCIONES = promocionesJson as Promocion[]
 
 /** Lista plana de todo lo que se puede buscar: la carta y los cafés en bolsa */
 export const PRODUCTOS: Producto[] = []
