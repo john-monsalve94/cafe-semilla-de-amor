@@ -18,6 +18,7 @@ export interface Cafe {
   antojo?: string        // palabra corta para el selector «¿Qué se te antoja?» (Clásico, Dulce…)
   pregunta?: string      // pregunta de la guía, por ejemplo «¿Amas los cafés dulces?»
   paraTi?: string        // por qué ese café es para ti (sale al escoger su antojo)
+  agotado?: boolean      // true si se acabó: sale «Agotado» y no se puede pedir
 }
 
 export interface Favorito { n: string; icon: string }

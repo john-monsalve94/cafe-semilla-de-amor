@@ -71,3 +71,20 @@
   .miniaturas button{width:74px}
 }
 @media (max-width:480px){.ficha{grid-template-columns:1fr}}
+/* Café agotado: etiqueta en lugar del botón «Agregar al pedido» */
+.agotado {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0;
+  padding: .7rem 1.4rem;
+  border: 1.5px dashed var(--wine-mid);
+  border-radius: 99px;
+  color: var(--wine-mid);
+  font-weight: 600;
+  font-size: .95rem;
+}
+.tamanos button:disabled {
+  opacity: .5;            /* más transparente: se ve "apagado" */
+  cursor: not-allowed;    /* el mouse muestra el círculo tachado 🚫 */
+}

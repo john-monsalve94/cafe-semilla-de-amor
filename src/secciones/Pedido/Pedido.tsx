@@ -35,7 +35,7 @@ export default function Pedido() {
             <div className="row" key={k}>
               <label htmlFor={`o-p${k}`}>Variedad
                 <select id={`o-p${k}`} value={f.id} onChange={e => pedido.cambiarCafe(k, { id: e.target.value })}>
-                  {CAFES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  {CAFES.filter(c => !c.agotado).map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
               </label>
               <label htmlFor={`o-s${k}`}>Tamaño
@@ -65,7 +65,7 @@ export default function Pedido() {
           ))}
 
           <div className="acciones">
-            <button className="btn ghost" type="button" onClick={() => pedido.agregar('tambo')}>+ Agregar café en bolsa</button>
+            <button className="btn ghost" type="button" onClick={() => pedido.agregar(CAFES.find(c => !c.agotado)!.id)}>+ Agregar café en bolsa</button>
             <a className="btn ghost" href="#menu">+ Agregar de la carta</a>
           </div>
         </div>

@@ -84,12 +84,12 @@ export default function Catalogo() {
 
           <div className={s.tamanos} role="radiogroup" aria-label="Tamaño">
             {tamanos.map(([g, v]) => (
-              <button type="button" role="radio" key={g} aria-checked={g === elegido} onClick={() => setTamano(t => ({ ...t, [c.id]: g }))}>
+              <button type="button" disabled={c.agotado} role="radio" key={g} aria-checked={g === elegido} onClick={() => setTamano(t => ({ ...t, [c.id]: g }))}>
                 {g} g · <b>{cop(v)}</b>
               </button>
             ))}
           </div>
-          <button className="btn" type="button" onClick={agregar}>Agregar al pedido</button>
+          { c.agotado? <p className={s.agotado}>Agotado · vuelve pronto</p> : <button className="btn" type="button" onClick={agregar}>Agregar al pedido</button>}
         </div>
       </div>
 
